@@ -1,6 +1,6 @@
 {
- "fetched": 1798580564,
- "updated": 1798580352000,
+ "fetched": 1798583830,
+ "updated": 1798583582000,
  "name": "Ret Shockadin",
  "level": 28,
  "gear": {
@@ -28,16 +28,16 @@
    "lv": 13
   },
   "foot": {
-   "id": 277234,
-   "name": "Alacritous Treads",
+   "id": 4073,
+   "name": "Glimmering Mail Greaves",
    "quality": "UNCOMMON",
    "st": {
-    "arm": 132,
-    "agi": 5,
-    "str": 5
+    "arm": 138,
+    "str": 6,
+    "sta": 6
    },
    "dps": null,
-   "lv": null
+   "lv": 26
   },
   "hand": {
    "id": 273810,
