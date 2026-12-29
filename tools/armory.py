@@ -10,9 +10,24 @@ i = html.index(key) + len(key)
 state, _ = json.JSONDecoder().raw_decode(html[i:])
 c = state["character"]
 
+STAT = {"STAMINA": "sta", "STRENGTH": "str", "AGILITY": "agi", "INTELLECT": "int", "SPIRIT": "spi", "SPELL_POWER": "sp", "HEALING": "heal"}
 gear = {}
 for slot, g in (c.get("gear") or {}).items():
-    gear[slot] = {"id": g.get("id"), "name": g.get("name"), "quality": (g.get("quality") or {}).get("type")}
+    st = {}
+    if (g.get("armor") or {}).get("value"):
+        st["arm"] = g["armor"]["value"]
+    for x in g.get("stats") or []:
+        t = (x.get("type") or {}).get("type", "")
+        k = "arm" if t == "EXTRA_ARMOR" else "def" if "DEFENSE" in t else STAT.get(t)
+        if k:
+            st[k] = st.get(k, 0) + (x.get("value") or 0)
+    for sp in g.get("spells") or []:
+        m = re.search(r"Increased Defense \+(\d+)", sp.get("description") or "")
+        if m:
+            st["def"] = st.get("def", 0) + int(m.group(1))
+    w = g.get("weapon") or {}
+    gear[slot] = {"id": g.get("id"), "name": g.get("name"), "quality": (g.get("quality") or {}).get("type"), "st": st,
+                  "dps": (w.get("dps") or {}).get("value"), "lv": ((g.get("requirements") or {}).get("level") or {}).get("value")}
 
 profs = []
 for p in (c.get("professions") or {}).get("primaries", []) + (c.get("professions") or {}).get("secondaries", []):

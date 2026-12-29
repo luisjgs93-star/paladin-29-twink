@@ -272,6 +272,36 @@ th{font:600 12.5px var(--ui);color:var(--goldt)}
 .cp:hover{color:#fff;background:#ffffff12;border-color:#ffffff1f}
 .cp.ok{color:var(--q2)}
 .cp.ok svg{display:none}.cp.ok::after{content:"\2713";font:700 13px var(--ui)}
+
+/* equipped column */
+.srow{grid-template-columns:120px minmax(0,1fr)}
+.opts.four{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1fr)}
+.eqcol{grid-column:4;display:grid;gap:14px;align-content:start}
+.eqc{position:relative;display:flex;flex-direction:column;gap:8px;padding:12px 14px 12px 70px;min-height:132px;border-radius:8px;
+ background:repeating-linear-gradient(135deg,#ffffff05 0 8px,#0000 8px 16px),linear-gradient(180deg,#221a10,#140f09);border:1px dashed #c8a24a80}
+.eqc.wait{padding:14px;color:var(--txt3);font-size:13px}
+.eqc .hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.eqc .nm{font:600 15.5px/1.3 var(--ui);margin:0;text-decoration:none}.eqc .nm:hover{text-decoration:underline}
+.eqc .nm.q1{color:#fff}.eqc .nm.q2{color:var(--q2)}.eqc .nm.q3{color:var(--q3)}.eqc .nm.q4{color:#c66bff}
+.eqc .empty-n{color:var(--txt3)}
+.eqc .nm .iconmedium{position:absolute;left:12px;top:12px;margin:0!important}
+.eqk{flex:none;font:500 11.5px var(--ui);border-radius:999px;padding:2px 8px;border:1px solid #c8a24a80;color:var(--goldt)}
+.eqc .bd{display:grid;gap:2px}
+.eqc .ft{margin-top:auto;display:grid;gap:6px;padding-top:8px;border-top:1px solid #ffffff14}
+.grade{display:flex;align-items:baseline;gap:6px}
+.grade b{font:700 24px/1 var(--ui);font-variant-numeric:tabular-nums}
+.grade span{font-size:12px;color:var(--txt3)}
+.grade.hi b{color:#4dff3a}.grade.mid b{color:var(--goldt)}.grade.lo b{color:#ff6b5b}
+.bar{height:4px;border-radius:2px;background:#ffffff14;overflow:hidden}.bar i{display:block;height:100%;border-radius:2px}
+.grade.hi+.bar i{background:#4dff3a}.grade.mid+.bar i{background:var(--goldt)}.grade.lo+.bar i{background:#ff6b5b}
+.up{font-size:12.5px;line-height:1.4;color:var(--txt2)}.up.ok{color:#4dff3a}
+@media(max-width:1100px){.opts.four{grid-template-columns:repeat(2,minmax(0,1fr))}.eqcol{grid-column:auto;grid-row:auto}}
+@media(max-width:900px){.opts.four{grid-template-columns:minmax(0,1fr)}.eqc{min-height:0}}
+
+.wrap{max-width:1500px}
+.opt,.opt[aria-pressed=true],.eqc{padding-left:66px}
+.opt .nm .iconmedium,.eqc .nm .iconmedium{left:11px;top:12px}
+@media(max-width:1100px){.eqcol{grid-row:auto!important}}
 </style>
 </head><body>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -295,7 +325,7 @@ th{font:600 12.5px var(--ui);color:var(--goldt)}
   <h2 class="sec">Gear list</h2>
   <p class="note" id="live" style="color:var(--q2)">Loading live prices…</p>
   <p class="charline" id="arm">Loading your armory…</p>
-  <p class="note">Up to three options per slot, ranked for this build. Click an option to pick it; the bar above adds up your picks. Hover an item name for its official Wowhead tooltip; click the name to open its page, or the copy icon next to it to copy the name for the auction house search.</p>
+  <p class="note">Up to three options per slot, ranked by how much they help this build (stats, not price): Best pick, then Option 2 and Option 3. The last column is what you wear now, graded 0–10 against the Best pick. Click an option to pick it; the bar above adds up your picks. Hover an item name for its official Wowhead tooltip; click the name to open its page, or the copy icon next to it to copy the name for the auction house search.</p>
   <div class="ctrl">
     <div class="chips" id="chips" role="group" aria-label="Show sources"></div>
     <div class="budget"><label for="bud">Auto-pick for</label><input id="bud" type="range" min="0" max="80" value="20"><span id="budv"></span><button class="btn" id="auto">Auto-pick</button><button class="btn ghost" id="best">Best in slot</button></div>
@@ -454,15 +484,26 @@ function card(i,rank,sel){const sc=SRC[i.src],own=isOwned(i);
 <div class="hd"><a class="nm q${i.q}" href="https://www.wowhead.com/forever/item=${i.id}" data-wowhead="item=${i.id}&domain=forever" target="_blank" rel="noopener">${i.n}</a><button class="cp" type="button" data-copy="${i.n.replace(/"/g,'&quot;')}" aria-label="Copy name: ${i.n.replace(/"/g,'&quot;')}" title="Copy name"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.2V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button><span class="rk">${rank}</span></div>
 <div class="bd">${lines(i)}${i.note?`<span class="ln rr">${i.note}</span>`:''}</div>
 <div class="ft"><div class="srcrow"><span class="src"><span class="dot" style="background:${sc[1]}"></span>${sc[0]}</span><span class="pr">${price}</span></div>${meta.length?`<div class="meta">${meta.join(' \u00b7 ')}</div>`:''}${i.from?`<div class="where">${linkify(i.from)}</div>`:''}${tag}</div></div>`}
+function eqScore(g){const it=I.find(i=>i.id===g.id);return it?score(it):score({st:g.st||{},dps:g.dps||0})}
+function eqcol(s,o,n){if(!ARM)return'<div class="eqcol"><div class="eqc wait">Loading what you wear\u2026</div></div>';
+  const eq=nowIn(s),best=o[0],bs=best?score(best):0;
+  const one=g=>{const sc=g?eqScore(g):0,grade=bs>0?Math.max(0,Math.min(10,10*sc/bs)):0,cls=grade>=8?'hi':grade>=5?'mid':'lo';
+    const up=o.filter(i=>i.conf!==false&&!i.gone&&score(i)>sc+.5&&!(g&&i.id===g.id)).sort((a,b)=>cost(a)-cost(b)||score(b)-score(a))[0];
+    const it=g&&I.find(i=>i.id===g.id),q=g?(g.quality==='RARE'?3:g.quality==='EPIC'?4:g.quality==='COMMON'?1:2):2;
+    const body=g?(it?lines(it):(g.dps?`<span class="ln">${g.dps} dps</span>`:'')+lines({st:g.st||{}})):'<span class="ln g">Nothing equipped in this slot.</span>';
+    const upl=up?`<div class="up">Cheapest upgrade: ${WH('item',up.id,up.n)} \u00b7 ${cost(up)?money(cost(up)):SRC[up.src][0].toLowerCase()}</div>`:(g?'<div class="up ok">Nothing on this list beats it.</div>':'');
+    return`<div class="eqc"><div class="hd">${g?`<a class="nm q${q}" href="https://www.wowhead.com/forever/item=${g.id}" data-wowhead="item=${g.id}&domain=forever" target="_blank" rel="noopener">${g.name}</a><button class="cp" type="button" data-copy="${g.name.replace(/"/g,'&quot;')}" aria-label="Copy name: ${g.name.replace(/"/g,'&quot;')}" title="Copy name"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.2V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>`:'<span class="nm empty-n">Empty slot</span>'}<span class="rk eqk">Equipped</span></div>
+<div class="bd">${body}</div>
+<div class="ft">${bs>0?`<div class="grade ${cls}"><b>${grade.toFixed(1)}</b><span>/10 vs Best pick</span></div><div class="bar"><i style="width:${grade*10}%"></i></div>${upl}`:`<div class="up">No stats to grade here. Aim for ${best?WH('item',best.id,best.n):'the Best pick'}.</div>`}</div></div>`};
+  return`<div class="eqcol" style="grid-row:1/span ${Math.max(1,Math.ceil((n||1)/3))}">${(eq.length?eq:[null]).map(one).join('')}</div>`}
 function render(){const B=BUILD[S.b];$('bd').textContent=B.d;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-pressed',t.dataset.b===S.b));
   $('chips').innerHTML=Object.entries(SRC).map(([k,[n,c]])=>`<button class="chip" data-k="${k}" aria-pressed="${!!S.show[k]}"><span class="dot" style="background:${c}"></span>${n}</button>`).join('');
   document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{S.show[c.dataset.k]=S.show[c.dataset.k]?0:1;render()});
   $('bud').value=S.bud;$('budv').innerHTML=money(S.bud*1e4);
   const p=P();let h='';
-  for(const[s,lab,extra]of SLOTS){const o=opts(s);const show=s==='ring'?o:[...o.slice(0,3),...o.slice(3).filter(isOwned)];const sel=p[s]||[];
-    const now=nowIn(s).filter(g=>!I.some(i=>i.id===g.id));
-    h+=`<div class="srow"><div class="sl">${lab}${extra?`<small>${extra}</small>`:''}${now.map(g=>`<span class="now">Now: ${WH('item',g.id,g.name)}</span>`).join('')}${ARM&&!nowIn(s).length?'<span class="now">Now: empty</span>':''}</div><div class="opts${s==='ring'?' wide':''}" data-s="${s}">`+
-      (show.length?show.map((i,ix)=>card(i,ix===0?'Best pick':'Option '+(ix+1),sel.includes(i.id))).join(''):'<div class="empty">No option with the sources you selected.</div>')+`</div></div>`}
+  for(const[s,lab,extra]of SLOTS){const o=opts(s);const show=s==='ring'?o:o.slice(0,3);const sel=p[s]||[];
+    h+=`<div class="srow"><div class="sl">${lab}${extra?`<small>${extra}</small>`:''}</div><div class="opts four" data-s="${s}">`+
+      (show.length?show.map((i,ix)=>card(i,ix===0?'Best pick':'Option '+(ix+1),sel.includes(i.id))).join(''):'<div class="empty">No option with the sources you selected.</div>')+eqcol(s,o,show.length)+`</div></div>`}
   $('slots').innerHTML=h;
   document.querySelectorAll('.opt a,#steps a').forEach(a=>a.onclick=e=>e.stopPropagation());
   document.querySelectorAll('.cp').forEach(b=>b.onclick=e=>{e.stopPropagation();const t=b.dataset.copy;

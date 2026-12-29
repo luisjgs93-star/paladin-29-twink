@@ -1,73 +1,154 @@
 {
- "fetched": 1798575815,
- "updated": 1798377059000,
+ "fetched": 1798580430,
+ "updated": 1798580352000,
  "name": "Ret Shockadin",
- "level": 27,
+ "level": 28,
  "gear": {
   "back": {
    "id": 9786,
    "name": "Raider's Cloak of the Bear",
-   "quality": "UNCOMMON"
+   "quality": "UNCOMMON",
+   "st": {
+    "arm": 15,
+    "str": 1,
+    "sta": 1
+   },
+   "dps": null,
+   "lv": 11
   },
   "chest": {
    "id": 271098,
    "name": "Golemguard Chest",
-   "quality": "RARE"
+   "quality": "RARE",
+   "st": {
+    "arm": 238,
+    "sta": 6
+   },
+   "dps": null,
+   "lv": 13
   },
   "foot": {
    "id": 277234,
    "name": "Alacritous Treads",
-   "quality": "UNCOMMON"
+   "quality": "UNCOMMON",
+   "st": {
+    "arm": 132,
+    "agi": 5,
+    "str": 5
+   },
+   "dps": null,
+   "lv": null
   },
   "hand": {
-   "id": 270034,
-   "name": "Shadow Gauntlets",
-   "quality": "UNCOMMON"
+   "id": 273810,
+   "name": "Ogre Grips",
+   "quality": "RARE",
+   "st": {
+    "arm": 136,
+    "str": 4,
+    "sta": 10
+   },
+   "dps": null,
+   "lv": 25
   },
   "leftFinger": {
-   "id": 11981,
-   "name": "Lead Band of the Whale",
-   "quality": "UNCOMMON"
+   "id": 1076,
+   "name": "Defias Renegade Ring",
+   "quality": "RARE",
+   "st": {
+    "agi": 4,
+    "sta": 6
+   },
+   "dps": null,
+   "lv": 21
   },
   "leg": {
    "id": 6087,
    "name": "Chausses of Westfall",
-   "quality": "RARE"
+   "quality": "RARE",
+   "st": {
+    "arm": 173,
+    "str": 11,
+    "sta": 5
+   },
+   "dps": null,
+   "lv": null
   },
   "offhand": {
-   "id": 3655,
-   "name": "Burnished Shield",
-   "quality": "UNCOMMON"
+   "id": 273811,
+   "name": "Repurposed Rack",
+   "quality": "RARE",
+   "st": {
+    "arm": 661,
+    "str": 6,
+    "sp": 7
+   },
+   "dps": null,
+   "lv": 25
   },
   "rightFinger": {
    "id": 1319,
    "name": "Ring of Iron Will",
-   "quality": "UNCOMMON"
+   "quality": "UNCOMMON",
+   "st": {
+    "sta": 4,
+    "spi": 2
+   },
+   "dps": null,
+   "lv": null
   },
   "shirt": {
    "id": 2575,
    "name": "Red Linen Shirt",
-   "quality": "COMMON"
+   "quality": "COMMON",
+   "st": {},
+   "dps": null,
+   "lv": null
   },
   "shoulder": {
    "id": 4835,
    "name": "Elite Shoulders",
-   "quality": "UNCOMMON"
+   "quality": "UNCOMMON",
+   "st": {
+    "arm": 149,
+    "str": 6,
+    "sta": 5
+   },
+   "dps": null,
+   "lv": 25
   },
   "waist": {
    "id": 270230,
    "name": "Kindlegem Girdle",
-   "quality": "RARE"
+   "quality": "RARE",
+   "st": {
+    "arm": 100,
+    "sta": 7
+   },
+   "dps": null,
+   "lv": 13
   },
   "weapon": {
    "id": 2074,
    "name": "Solid Shortblade",
-   "quality": "UNCOMMON"
+   "quality": "UNCOMMON",
+   "st": {
+    "str": 1,
+    "sta": 1
+   },
+   "dps": 9.4,
+   "lv": null
   },
   "wrist": {
    "id": 273293,
    "name": "Bandsaw Wristbands",
-   "quality": "RARE"
+   "quality": "RARE",
+   "st": {
+    "arm": 82,
+    "sta": 5
+   },
+   "dps": null,
+   "lv": 16
   }
  },
  "professions": [
@@ -100,7 +181,7 @@
   "Shield Specialization": 2,
   "Toughness": 2,
   "Swift Judgement": 1,
-  "Improved Righteous Fury": 2
+  "Improved Righteous Fury": 3
  },
  "honorableKills": 34,
  "pvpRank": 0
