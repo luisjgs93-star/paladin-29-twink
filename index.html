@@ -370,7 +370,7 @@ th{font:600 12.5px var(--ui);color:var(--goldt)}
     <p class="note" style="margin-top:10px">Names from Forever twink guides; item-level limits aren't published, so ask the enchanter to check your piece.</p></div>
 </div></section>
 
-<footer class="band"><div class="wrap"><p>Sources: <a href="https://forever.warcraftdb.com/">Forever item database</a> (stats), wow-forever.gg and foreverchanges.pro (talents), forevertwinking.com (Protector plans, twink rules), <a href="https://umbralmarket.com/forever">Data by Umbral Market</a> (Alliance PvP auction house prices; sold/day is an EU-wide estimate). Items marked "not confirmed" exist in the database but no source confirms the vendor sells them yet. Since 1 Dec 2026 each Stamina point above 20 gives 15 health. Item icons and tooltips by Wowhead (needs an internet connection). Your gear, talents and professions come from your public Blizzard armory, checked every hour; the armory itself updates when you log out. Unofficial fan tool.</p></div></footer>
+<footer class="band"><div class="wrap"><p>Sources: <a href="https://forever.warcraftdb.com/">Forever item database</a> (stats), wow-forever.gg and foreverchanges.pro (talents), forevertwinking.com (Protector plans, twink rules), <a href="https://umbralmarket.com/forever">Data by Umbral Market</a> (Alliance PvP auction house prices; sold/day is an EU-wide estimate). Items marked "not confirmed" exist in the database but no source confirms the vendor sells them yet. Since 1 Dec 2026 each Stamina point above 20 gives 15 health. Item icons and tooltips by Wowhead (needs an internet connection). Your gear, talents and professions come from your public Blizzard armory, read live when you press Refresh (through the allorigins.win relay, since Blizzard blocks direct reads from other sites), with an hourly saved copy as backup; the armory itself updates when you log out. Unofficial fan tool.</p></div></footer>
 <div id="tip" hidden></div>
 
 <script>
@@ -581,11 +581,26 @@ async function loadPrices(){
       i.note=i.avg&&i.p>2*i.avg?`Listed ~${Math.round(i.p/i.avg)}\u00d7 its 7-day average. Wait for a cheaper one.`:''}else i.gone=1}
     if(i.src==='craft'){let t=i.plan||0;for(const m in i.mats)t+=i.mats[m]*MAT[m][1];i.p=t}}
   $('live').innerHTML=`Live prices from your auction house, scan ${fmtT(d.scanned*1000)} \u00b7 <a href="https://umbralmarket.com/forever" style="color:#8fb6ff">Data by Umbral Market</a>`}
+const ARMURL='https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/ret-shockadin';
+function parseArmory(html){const k='var characterProfileInitialState = ';const i=html.indexOf(k);if(i<0)throw new Error('no data');
+  // read one JSON object starting at the first brace, respecting strings
+  let j=i+k.length,d=0,inS=false,esc=false;const st=j;for(;j<html.length;j++){const ch=html[j];if(inS){if(esc)esc=false;else if(ch==='\\')esc=true;else if(ch==='"')inS=false;continue}
+    if(ch==='"')inS=true;else if(ch==='{')d++;else if(ch==='}'){d--;if(!d){j++;break}}}
+  const c=JSON.parse(html.slice(st,j)).character,MAP={STAMINA:'sta',STRENGTH:'str',AGILITY:'agi',INTELLECT:'int',SPIRIT:'spi',SPELL_POWER:'sp',HEALING:'heal'},gear={};
+  for(const[slot,g]of Object.entries(c.gear||{})){const stt={};if(g.armor&&g.armor.value)stt.arm=g.armor.value;
+    for(const x of g.stats||[]){const t=(x.type||{}).type||'';const key=t==='EXTRA_ARMOR'?'arm':t.includes('DEFENSE')?'def':MAP[t];if(key)stt[key]=(stt[key]||0)+(x.value||0)}
+    for(const sp of g.spells||[]){const m=/Increased Defense \+(\d+)/.exec(sp.description||'');if(m)stt.def=(stt.def||0)+(+m[1])}
+    gear[slot]={id:g.id,name:g.name,quality:(g.quality||{}).type,st:stt,dps:((g.weapon||{}).dps||{}).value,lv:(((g.requirements||{}).level)||{}).value}}
+  const profs=[...((c.professions||{}).primaries||[]),...((c.professions||{}).secondaries||[])].map(p=>{const t=(p.tiers||[{}])[0];return{name:p.name,skill:t.skillPoints,max:t.maxSkillPoints}});
+  const talents={};for(const sp of c.specs||[])for(const t of sp.talents||[])talents[t.name]=t.rank||0;
+  return{fetched:Math.floor(Date.now()/1000),updated:(c.lastUpdatedTimestamp||{}).epoch,name:`${c.name} ${c.surname||''}`.trim(),level:c.level,gear,professions:profs,talents,live:true}}
 async function loadArmory(){
-  ARM=await (await fetch('armory.json?t='+Date.now(),{cache:'no-store'})).json();
+  let A=null;try{const r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(ARMURL)+'&t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;A=parseArmory(await r.text())}catch(e){A=null}
+  const saved=await fetch('armory.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).catch(()=>null);
+  if(!A||(saved&&saved.updated>A.updated))A=saved;if(!A)throw new Error('no armory');ARM=A;
   const bs=ARM.professions.find(p=>p.name==='Blacksmithing'),mi=ARM.professions.find(p=>p.name==='Mining');
   const n=I.filter(i=>ownedIds().has(i.id)).length;
-  $('arm').innerHTML=`<b>${ARM.name}</b> \u00b7 level <b>${ARM.level}</b>${bs?` \u00b7 Blacksmithing <b>${bs.skill}/${bs.max}</b>`:''}${mi?` \u00b7 Mining <b>${mi.skill}/${mi.max}</b>`:''} \u00b7 <b>${n}</b> items from this list equipped \u00b7 armory as of your last logout, ${fmtT(ARM.updated)} (checked ${fmtT(ARM.fetched*1000)}) \u00b7 <a href="https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/ret-shockadin" target="_blank" rel="noopener" style="color:#8fb6ff">Armory</a>`}
+  $('arm').innerHTML=`<b>${ARM.name}</b> \u00b7 level <b>${ARM.level}</b>${bs?` \u00b7 Blacksmithing <b>${bs.skill}/${bs.max}</b>`:''}${mi?` \u00b7 Mining <b>${mi.skill}/${mi.max}</b>`:''} \u00b7 <b>${n}</b> items from this list equipped \u00b7 armory as of your last logout, ${fmtT(ARM.updated)} (${ARM.live?'read live from Blizzard just now':'hourly copy from '+fmtT(ARM.fetched*1000)}) \u00b7 <a href="https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/ret-shockadin" target="_blank" rel="noopener" style="color:#8fb6ff">Armory</a>`}
 async function refreshAll(){
   const btn=$('refresh');btn.disabled=true;btn.classList.add('spin');
   const [p,a]=await Promise.allSettled([loadPrices(),loadArmory()]);
