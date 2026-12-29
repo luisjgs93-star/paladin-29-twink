@@ -263,6 +263,15 @@ th{font:600 12.5px var(--ui);color:var(--goldt)}
 .tl.on{border-color:var(--q2);box-shadow:inset 0 0 0 1px #000,0 0 10px #1eff0066}
 .tl.part{border-color:var(--gold);box-shadow:inset 0 0 0 1px #000,0 0 10px #ffd10055}
 .tl b{background:#000d;border:1px solid #555}
+
+/* copy name */
+.opt .hd{align-items:center}
+.opt .hd .nm{flex:0 1 auto;min-width:0}
+.cp{flex:none;margin-right:auto;width:24px;height:24px;display:inline-grid;place-items:center;padding:0;border:1px solid transparent;border-radius:6px;background:none;color:#8b93ad;cursor:pointer;transition:color .12s,background .12s}
+.cp svg{width:14px;height:14px}
+.cp:hover{color:#fff;background:#ffffff12;border-color:#ffffff1f}
+.cp.ok{color:var(--q2)}
+.cp.ok svg{display:none}.cp.ok::after{content:"\2713";font:700 13px var(--ui)}
 </style>
 </head><body>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -286,7 +295,7 @@ th{font:600 12.5px var(--ui);color:var(--goldt)}
   <h2 class="sec">Gear list</h2>
   <p class="note" id="live" style="color:var(--q2)">Loading live prices…</p>
   <p class="charline" id="arm">Loading your armory…</p>
-  <p class="note">Up to three options per slot, ranked for this build. Click an option to pick it; the bar above adds up your picks. Hover an item name for its official Wowhead tooltip; click the name to open its page.</p>
+  <p class="note">Up to three options per slot, ranked for this build. Click an option to pick it; the bar above adds up your picks. Hover an item name for its official Wowhead tooltip; click the name to open its page, or the copy icon next to it to copy the name for the auction house search.</p>
   <div class="ctrl">
     <div class="chips" id="chips" role="group" aria-label="Show sources"></div>
     <div class="budget"><label for="bud">Auto-pick for</label><input id="bud" type="range" min="0" max="80" value="20"><span id="budv"></span><button class="btn" id="auto">Auto-pick</button><button class="btn ghost" id="best">Best in slot</button></div>
@@ -442,7 +451,7 @@ function card(i,rank,sel){const sc=SRC[i.src],own=isOwned(i);
   if(i.lv)meta.push('Requires level '+i.lv);
   const tag=own?'<span class="own">\u2713 Equipped</span>':sel?'<span class="pk">\u2713 Picked</span>':'';
   return`<div class="opt${own?' owned':''}" data-id="${i.id}" role="button" tabindex="0" aria-pressed="${sel}">
-<div class="hd"><a class="nm q${i.q}" href="https://www.wowhead.com/forever/item=${i.id}" data-wowhead="item=${i.id}&domain=forever" target="_blank" rel="noopener">${i.n}</a><span class="rk">${rank}</span></div>
+<div class="hd"><a class="nm q${i.q}" href="https://www.wowhead.com/forever/item=${i.id}" data-wowhead="item=${i.id}&domain=forever" target="_blank" rel="noopener">${i.n}</a><button class="cp" type="button" data-copy="${i.n.replace(/"/g,'&quot;')}" aria-label="Copy name: ${i.n.replace(/"/g,'&quot;')}" title="Copy name"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.2V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button><span class="rk">${rank}</span></div>
 <div class="bd">${lines(i)}${i.note?`<span class="ln rr">${i.note}</span>`:''}</div>
 <div class="ft"><div class="srcrow"><span class="src"><span class="dot" style="background:${sc[1]}"></span>${sc[0]}</span><span class="pr">${price}</span></div>${meta.length?`<div class="meta">${meta.join(' \u00b7 ')}</div>`:''}${i.from?`<div class="where">${linkify(i.from)}</div>`:''}${tag}</div></div>`}
 function render(){const B=BUILD[S.b];$('bd').textContent=B.d;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-pressed',t.dataset.b===S.b));
@@ -456,6 +465,10 @@ function render(){const B=BUILD[S.b];$('bd').textContent=B.d;document.querySelec
       (show.length?show.map((i,ix)=>card(i,ix===0?'Best pick':'Option '+(ix+1),sel.includes(i.id))).join(''):'<div class="empty">No option with the sources you selected.</div>')+`</div></div>`}
   $('slots').innerHTML=h;
   document.querySelectorAll('.opt a,#steps a').forEach(a=>a.onclick=e=>e.stopPropagation());
+  document.querySelectorAll('.cp').forEach(b=>b.onclick=e=>{e.stopPropagation();const t=b.dataset.copy;
+    const ok=()=>{b.classList.add('ok');b.title='Copied';clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('ok');b.title='Copy name'},1400)};
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(ok,()=>{const x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();try{document.execCommand('copy');ok()}catch(_){}x.remove()})});
+  document.querySelectorAll('.cp').forEach(b=>b.onkeydown=e=>e.stopPropagation());
   document.querySelectorAll('.opt').forEach(b=>{const i=byId(+b.dataset.id);
     b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click()}};
     b.onclick=()=>{const s=i.s,a=p[s]||(p[s]=[]);const k=a.indexOf(i.id);
