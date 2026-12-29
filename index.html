@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en"><head>
+<title>Paladin 29 twink</title>
+<meta name="claude:search" content="Practical gear planner for a level 29 Alliance protection paladin twink in WoW Forever battlegrounds. For every gear slot it shows up to three options with icons, stats, required level and where each comes from (auction house, crafting, dungeon drop, quest or PvP vendor), plus talents, a route to 29 and a shopping list. Styled like the game's item tooltips.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Marcellus&family=PT+Sans:wght@400;700&display=swap">
+<script>const whTooltips={colorLinks:true,iconizeLinks:true,renameLinks:false,iconSize:"medium"};</script>
+<script src="https://wow.zamimg.com/js/tooltips.js"></script>
+<style>
+:root{color-scheme:dark;--gold:#ffd100;--trim:#b8923a;--trim2:#5e4a1e;--ink:#e9e4d4;--mute:#a39c88;--q2:#1eff00;--q3:#3d9bff;--red:#ff4b4b;--tipb:#5a6787}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:15px/1.5 "PT Sans",Arial,sans-serif;overflow-x:clip;
+background:radial-gradient(ellipse at 50% -10%,#3a2c18 0%,transparent 55%),repeating-linear-gradient(45deg,#0000 0 6px,#ffffff03 6px 7px),repeating-linear-gradient(-45deg,#0000 0 9px,#00000018 9px 10px),#15110c}
+.band{padding-block:clamp(16px,2.6vw,32px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{margin:0;font-weight:700}
+header.band{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 1.8rem);border-bottom:2px solid var(--trim2);background:linear-gradient(#0000,#00000060)}
+h1{font:900 clamp(32px,5vw,52px)/1 Cinzel,serif;color:var(--gold);text-shadow:0 2px 0 #6b4a08,0 4px 0 #000}
+.sub{font:16px Marcellus,serif;color:#d8cfb4;margin:8px 0 0;max-width:72ch}
+.warn{margin-top:14px;color:#ffdcdc;font-size:14.5px;max-width:900px;background:linear-gradient(90deg,#4a0d0d,#2a0707);border:1px solid #9b2b2b;border-radius:4px;padding:8px 12px}
+.warn b{color:var(--red);font-family:Marcellus,serif}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-top:16px}
+.tab{font:16px Marcellus,serif;color:#d9c48a;min-height:44px;padding:8px 18px;cursor:pointer;background:linear-gradient(#3a2b14,#1d150b);border:2px solid var(--trim2);border-bottom-color:var(--trim);border-radius:8px 8px 2px 2px}
+.tab[aria-pressed=true]{color:var(--gold);background:linear-gradient(#6a1818,#330a0a);border-color:var(--trim)}
+.bdesc{margin:10px 0 0;color:#d8cfb4;font-size:14.5px;max-width:80ch}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;margin-top:14px}
+nav.scroll a{flex:none;font:15px Marcellus,serif;color:#d9c48a;text-decoration:none;padding:6px 12px;border:1px solid var(--trim2);border-radius:999px;background:#00000040}
+nav.scroll a:hover{color:var(--gold);border-color:var(--trim)}
+button:focus-visible,a:focus-visible,input:focus-visible,.opt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.frame{position:relative;background:linear-gradient(#1c1710,#120e09);border:2px solid var(--trim);border-radius:6px;box-shadow:0 0 0 2px #000,0 0 0 4px var(--trim2),inset 0 0 40px #000c;padding:16px}
+.sec{font:clamp(22px,3vw,30px) Cinzel,serif;color:var(--gold);margin-bottom:6px}
+.note{color:var(--mute);font-size:14px;margin:0 0 12px;max-width:80ch}
+/* summary */
+.sum{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:linear-gradient(#211a10f5,#140f09f5);border-block:2px solid var(--trim2);backdrop-filter:blur(4px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:#140f09}
+.sumrow{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding-block:8px}
+.sumrow div{font-size:13px;color:var(--mute)}
+.sumrow b{display:block;font:20px/1.1 Marcellus,serif;color:#fff}
+.sumrow .hp b{color:var(--q2)}
+.sumrow .cost{margin-left:auto}
+.m{white-space:nowrap;font-weight:700;color:#fff}
+.m i{display:inline-block;width:.72em;height:.72em;border-radius:50%;margin:0 3px 0 1px;vertical-align:-.03em}
+.gc{background:radial-gradient(circle at 35% 35%,#fff3a0,#d4a400 60%,#8a6400)}.sc{background:radial-gradient(circle at 35% 35%,#fff,#b8b8c4 60%,#6a6a78)}.cc{background:radial-gradient(circle at 35% 35%,#ffd1a8,#b8692e 60%,#6e3712)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:14px "PT Sans",sans-serif;min-height:36px;padding:5px 12px;border-radius:999px;border:1px solid #ffffff22;background:#00000055;color:#ddd;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.budget{display:flex;gap:10px;align-items:center;font-size:14px;color:#ddd5bd}
+.budget input{width:160px;accent-color:#c8102e}
+.btn{font:15px Marcellus,serif;color:var(--gold);min-height:40px;padding:6px 16px;cursor:pointer;background:linear-gradient(#8a1212,#4a0606);border:2px solid var(--trim);border-radius:4px;box-shadow:0 0 0 1px #000}
+.btn.ghost{background:#00000055;border-color:var(--trim2);color:#d9c48a}
+/* gear list */
+.slots{display:grid;gap:10px}
+.srow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;border-top:1px solid #ffffff10}
+.sl{font:17px Marcellus,serif;color:var(--gold);padding-top:10px}
+.sl small{display:block;font:12.5px "PT Sans",sans-serif;color:var(--mute)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opts.wide{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.opt{position:relative;display:block;gap:10px;text-align:left;cursor:pointer;padding:10px;border-radius:6px;font:inherit;color:#fff;
+background:linear-gradient(#0c1230f0,#05081af0);border:1px solid var(--tipb);box-shadow:0 0 0 1px #000,inset 0 0 0 1px #ffffff0c}
+.opt:hover{border-color:#8fa2d0}
+.opt[aria-pressed=true]{border:2px solid var(--gold);box-shadow:0 0 0 1px #000,0 0 14px #ffd10040;padding:9px}
+.opt .rk{position:absolute;top:-9px;right:8px;font:12px Marcellus,serif;padding:1px 8px;border-radius:999px;background:#2a2112;border:1px solid var(--trim);color:var(--gold)}
+.opt[aria-pressed=true] .rk{background:var(--gold);color:#1a1205}
+.ic{width:44px;height:44px;border-radius:4px;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#4a5a7a,#141a2a 75%);border:2px solid #5d5d5d;box-shadow:inset 0 0 8px #000}
+.ic svg{width:28px;height:28px}
+.ic.q2{border-color:var(--q2);box-shadow:inset 0 0 8px #000,0 0 6px #1eff0055}
+.ic.q3{border-color:#0070dd;box-shadow:inset 0 0 8px #000,0 0 7px #0070ddaa}
+.nm{font:15.5px/1.2 Marcellus,serif;display:inline-block;margin-bottom:2px;text-decoration:none}.nm:hover{text-decoration:underline}.opt a.nm{color:inherit}
+.nm.q2{color:var(--q2)}.nm.q3{color:var(--q3)}
+.ln{display:block;font-size:13px;line-height:1.35;color:#fff}
+.ln.eq{color:var(--q2)}.ln.g{color:#9d9d9d}.ln.rr{color:var(--red)}
+.src{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:12.5px;padding:2px 8px;border-radius:4px;background:#ffffff0d;border:1px solid #ffffff1a;color:#eee}
+.src .dot{width:8px;height:8px}
+.where{display:block;font-size:12.5px;color:var(--gold);margin-top:4px}
+.wl{color:#ffe680;text-decoration:underline;text-decoration-color:#ffe68066;text-underline-offset:2px}.wl:hover{text-decoration-color:#ffe680}
+.empty{color:var(--mute);font-size:14px;padding:12px;border:1px dashed #ffffff22;border-radius:6px}
+/* talents */
+.talwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px}
+.tree{background:linear-gradient(#0d1222cc,#06080fcc),radial-gradient(circle at 50% 30%,#3a4a7a,#0a0d18);border-radius:4px;padding:14px}
+.tree.ret{background:linear-gradient(#200b0bcc,#0c0505cc),radial-gradient(circle at 50% 30%,#7a3a2a,#180a08)}
+.tree h3{font:20px Marcellus,serif;color:var(--gold);display:flex;justify-content:space-between;margin-bottom:12px}
+.tree h3 span{color:#fff;font:15px "PT Sans",sans-serif}
+.tg{display:grid;grid-template-columns:repeat(4,52px);grid-auto-rows:52px;gap:14px 18px;justify-content:center}
+.tl{position:relative;z-index:2;border-radius:6px;display:grid;place-items:center;font:700 15px Marcellus,serif;color:#cfd6e6;background:radial-gradient(circle at 35% 30%,#56688f,#1a2236 75%);border:2px solid #555;box-shadow:inset 0 0 10px #000;filter:grayscale(1) brightness(.55)}
+.ret .tl{background:radial-gradient(circle at 35% 30%,#9a5a3a,#2a120c 75%)}
+.tl.av{filter:none}.tl.on{filter:none;border-color:var(--q2);box-shadow:inset 0 0 10px #000,0 0 8px #1eff0055}.tl.part{filter:none;border-color:var(--gold)}
+.tl b{position:absolute;right:-8px;bottom:-8px;font:700 12px "PT Sans",sans-serif;background:#000;border:1px solid #555;border-radius:4px;padding:0 4px;color:#888}
+.tl.on b{color:var(--q2);border-color:var(--q2)}.tl.part b{color:var(--gold);border-color:var(--gold)}
+.ar{z-index:1;justify-self:center;width:6px;background:linear-gradient(90deg,#000,#c9a64a,#000);margin:-8px 0}
+.tlist{margin-top:12px;display:grid;gap:4px;font-size:14px}
+.tlist div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #ffffff10;padding:3px 0}
+.tlist b{color:var(--q2)}
+#tip{position:fixed;z-index:50;max-width:300px;pointer-events:none;background:linear-gradient(#0c1230f2,#05081af2);border:1px solid var(--tipb);border-radius:5px;box-shadow:0 0 0 1px #000,0 6px 20px #000c;padding:8px 10px;font-size:14px;line-height:1.35;color:#fff}
+@media(hover:none){#tip{display:none}}
+/* route */
+.route{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.stage h3{font:18px Marcellus,serif;color:var(--gold);margin-bottom:6px}
+.q{display:flex;gap:10px;align-items:flex-start;padding:6px 4px;border-radius:3px;margin:0;font-size:14px;color:#ddd5bd}
+.q:hover{background:#ffffff08}
+.q.done span{color:#777;text-decoration:line-through}
+input[type=checkbox]{appearance:none;width:20px;height:20px;flex:none;margin-top:1px;border:2px solid var(--trim);background:#000;border-radius:3px;display:grid;place-items:center;cursor:pointer}
+input[type=checkbox]:checked::after{content:"";width:10px;height:6px;border-left:3px solid var(--gold);border-bottom:3px solid var(--gold);transform:rotate(-45deg) translate(1px,-1px)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px}
+pre{white-space:pre-wrap;font:14px/1.5 "PT Sans",sans-serif;margin:0}
+pre .h{color:var(--gold);font-family:Marcellus,serif}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+td,th{padding:6px;border-bottom:1px solid #ffffff12;text-align:left;vertical-align:top}
+th{color:var(--gold);font:14px Marcellus,serif}td:nth-child(2){color:var(--q2)}
+footer{font-size:13px;color:var(--mute)}footer a{color:#8fb6ff}
+html{scroll-padding-top:90px}
+@media(max-width:900px){.opts{grid-template-columns:minmax(0,1fr)}.srow{grid-template-columns:minmax(0,1fr)}.sl{padding:0}}
+@media(max-width:600px){.sumrow{gap:4px 14px}.sumrow b{font-size:17px}.sumrow .cost{margin-left:0}.tg{grid-template-columns:repeat(4,46px);grid-auto-rows:46px;gap:12px 14px}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--gold)}}
+</style>
+</head><body>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<header class="band"><div class="wrap">
+  <h1>Paladin 29 Twink</h1>
+  <p class="sub">Alliance protection paladin for Warsong Gulch and Arathi Basin in WoW Forever. Items and stats checked in the Forever database; prices from your auction house on 27 Dec 2026 (<a href="https://umbralmarket.com/forever" style="color:#8fb6ff">Data by Umbral Market</a>).</p>
+  <div class="warn"><b>No XP lock in Forever.</b> Dungeons, quests and mark turn-ins give XP: finish them before 29, then battlegrounds only.</div>
+  <div class="tabs" role="group" aria-label="Build">
+    <button class="tab" id="b-fc" data-b="fc" aria-pressed="true">Flag Carrier</button>
+    <button class="tab" id="b-guard" data-b="guard" aria-pressed="false">Guardian</button>
+    <button class="tab" id="b-fast" data-b="fast" aria-pressed="false">Swift &amp; Cheap</button>
+  </div>
+  <p class="bdesc" id="bd"></p>
+  <nav class="scroll" aria-label="Sections"><a href="#gear">Gear list</a><a href="#talents">Talents</a><a href="#route">Route to 29</a><a href="#shop">Shopping list</a><a href="#ench">Enchants</a></nav>
+</div></header>
+
+<div class="sum band" style="padding-block:0"><div class="wrap sumrow" id="sum"></div></div>
+
+<section class="band" id="gear"><div class="wrap">
+  <h2 class="sec">Gear list</h2>
+  <p class="note" id="live" style="color:var(--q2)">Loading live prices…</p>
+  <p class="note">Up to three options per slot, ranked for this build. Click an option to pick it; the bar above adds up your picks. Hover an item name for its official Wowhead tooltip; click the name to open its page.</p>
+  <div class="ctrl">
+    <div class="chips" id="chips" role="group" aria-label="Show sources"></div>
+    <div class="budget"><label for="bud">Auto-pick for</label><input id="bud" type="range" min="0" max="80" value="20"><span id="budv"></span><button class="btn" id="auto">Auto-pick</button><button class="btn ghost" id="best">Best in slot</button></div>
+  </div>
+  <div class="slots" id="slots"></div>
+</div></section>
+
+<section class="band" id="talents"><div class="wrap">
+  <h2 class="sec">Talents · 20 points at 29</h2>
+  <p class="note">Each row opens after 5 more points in that tree. Green = maxed, gold = partly spent.</p>
+  <div class="talwrap" id="trees"></div>
+</div></section>
+
+<section class="band" id="route"><div class="wrap">
+  <h2 class="sec">Route to 29</h2>
+  <p class="note">Tick things off as you go; progress stays in this browser.</p>
+  <div class="route" id="steps"></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div class="frame" id="shop"><h2 class="sec" style="font-size:24px">Shopping list</h2><pre id="shoptx"></pre>
+    <div style="margin-top:12px;display:flex;gap:10px;align-items:center"><button class="btn" id="copy">Copy list</button><span class="note" id="copied" style="margin:0"></span></div></div>
+  <div class="frame" id="ench"><h2 class="sec" style="font-size:24px">Enchants</h2>
+    <table class="stack"><thead><tr><th>Slot</th><th>Enchant</th><th>Why</th></tr></thead><tbody id="enchb"></tbody></table>
+    <p class="note" style="margin-top:10px">Names from Forever twink guides; item-level limits aren't published, so ask the enchanter to check your piece.</p></div>
+</div></section>
+
+<footer class="band"><div class="wrap"><p>Sources: <a href="https://forever.warcraftdb.com/">Forever item database</a> (stats), wow-forever.gg and foreverchanges.pro (talents), forevertwinking.com (Protector plans, twink rules), <a href="https://umbralmarket.com/forever">Data by Umbral Market</a> (Alliance PvP auction house prices; sold/day is an EU-wide estimate). Items marked "not confirmed" exist in the database but no source confirms the vendor sells them yet. Since 1 Dec 2026 each Stamina point above 20 gives 15 health. Item icons and tooltips by Wowhead (needs an internet connection). Unofficial fan tool.</p></div></footer>
+<div id="tip" hidden></div>
+
+<script>
+{
+const money=c=>{if(c==null)return'—';c=Math.round(c);const g=Math.floor(c/1e4),s=Math.floor(c%1e4/100),k=c%100;let o='';if(g){o=g+'<i class="gc"></i>';if(s)o+=' '+s+'<i class="sc"></i>'}else{if(s)o+=s+'<i class="sc"></i>';if(k||!s)o+=' '+k+'<i class="cc"></i>'}return'<span class="m">'+o.trim()+'</span>'};
+const gs=c=>{c=Math.round(c);const g=Math.floor(c/1e4),s=Math.floor(c%1e4/100),k=c%100;return(g?g+'g ':'')+(s||g?s+'s':'')+(!g&&!s?k+'c':'')};
+const ICON={head:'M6 18 q0-12 10-12 q10 0 10 12 v4 h-20z M9 15 h14',neck:'M7 6 q9 14 18 0 M16 20 m-4 0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0',shoulder:'M4 18 q2-10 12-10 q10 0 12 10 l-4 3 q-8-6-16 0z',back:'M10 6 h12 l5 20 h-22z',chest:'M8 7 l5-2 q3 3 6 0 l5 2 l2 18 h-20z',wrist:'M8 10 h16 v12 h-16z M8 14 h16 M8 18 h16',hands:'M10 26 v-12 q0-3 2-3 v-4 q2-2 3 0 v-1 q2-2 3 0 v1 q2-2 3 0 v5 l2-2 q2 0 1 3 l-3 13z',waist:'M4 13 h24 v6 h-24z M13 12 h6 v8 h-6z',legs:'M9 5 h14 l-1 22 h-5 l-1-14 l-1 14 h-5z',feet:'M10 5 h7 v14 l9 4 v3 h-16z',ring:'M16 22 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 M13 10 l3-5 l3 5z',trinket:'M16 5 l9 11 l-9 11 l-9-11z M16 11 l4 5 l-4 5 l-4-5z',mh:'M6 26 l12-12 M15 11 l6-6 l6 6 l-6 6z',shield:'M6 6 h20 v9 q0 9-10 13 q-10-4-10-13z M16 10 v12 M11 15 h10'};
+const svgI=s=>`<svg viewBox="0 0 32 32" fill="none" stroke="#d8c48a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="${ICON[s]}"/></svg>`;
+const SRC={ah:['Auction house','#ffd100'],craft:['Craft','#ff9a3c'],dungeon:['Dungeon drop','#b07cff'],quest:['Quest','#ffe680'],pvp:['PvP vendor','#ff4b4b'],owned:['In your bags','#9d9d9d']};
+const SLOTS=[['head','Head'],['neck','Neck'],['shoulder','Shoulders'],['back','Back'],['chest','Chest'],['wrist','Wrist'],['hands','Hands'],['waist','Waist'],['legs','Legs'],['feet','Feet'],['ring','Rings','pick 2'],['trinket','Trinket'],['mh','Main hand'],['shield','Shield']];
+const TYPE={head:'Mail',shoulder:'Mail',chest:'Mail',wrist:'Mail',hands:'Mail',waist:'Mail',legs:'Mail',feet:'Mail',back:'Cloak',neck:'',ring:'',trinket:'',mh:'Mace',shield:'Shield'};
+const SLN={head:'Head',neck:'Neck',shoulder:'Shoulder',back:'Back',chest:'Chest',wrist:'Wrist',hands:'Hands',waist:'Waist',legs:'Legs',feet:'Feet',ring:'Finger',trinket:'Trinket',mh:'Main Hand',shield:'Off Hand'};
+const I=[
+{s:'head',id:13127,n:'Frostreaver Crown',q:3,b:'BoE',lv:27,src:'ah',gone:1,p:72900,st:{arm:182,str:4,sta:15,spi:4}},
+{s:'head',id:250530,n:"Protector's Silvered Chain Helm",q:3,b:'BoP',lv:20,src:'craft',p:14884,st:{arm:163,sta:9,def:7},from:'Blacksmithing 95 · plan drops in RFK, Gnomeregan, SM, BFD, Stockade, or ~30 Merchant\u2019s Favor',mats:{b:15,g:6,s:4,l:4,t:6}},
+{s:'head',id:3836,n:'Green Iron Helm',q:2,b:'BoE',lv:29,src:'ah',sold:11.3,avg:4862,p:8399,st:{arm:171,str:5,sta:11}},
+{s:'head',id:6389,n:'Glimmering Mail Coif',q:2,b:'BoE',lv:26,src:'ah',sold:2.6,avg:12752,p:9000,st:{arm:163,agi:6,sta:7,spi:6}},
+{s:'neck',id:13087,n:'River Pride Choker',q:3,b:'BoE',lv:28,src:'ah',sold:1.5,avg:89285,p:129900,st:{str:4,sta:9}},
+{s:'neck',id:274068,n:'Thermaplugg Medal of Honor',q:3,b:'BoP',lv:29,src:'dungeon',st:{sta:6,spi:6},eq:'+10 Attack Power.',from:'Crowd Pummeler 9-60, Gnomeregan · loot it at 28 and keep it in your bags, it needs 29'},
+{s:'neck',id:20444,n:"Sentinel's Medallion",q:3,b:'BoP',lv:18,src:'pvp',conf:false,st:{agi:6,sta:2},from:'Silverwing Sentinels reputation · not confirmed'},
+{s:'shoulder',id:13131,n:'Sparkleshell Mantle',q:3,b:'BoE',lv:24,src:'ah',sold:2.8,avg:37564,note:'Listed ~4× its 7-day average. Wait for a cheaper one.',p:155500,st:{arm:161,agi:4,sta:10}},
+{s:'shoulder',id:4835,n:'Elite Shoulders',q:2,b:'BoE',lv:25,src:'ah',sold:0.6,avg:18503,p:10097,st:{arm:149,str:6,sta:5}},
+{s:'shoulder',id:6388,n:'Glimmering Mail Pauldrons',q:2,b:'BoE',lv:25,src:'ah',sold:2.7,avg:2293,p:2590,st:{arm:149,str:6,spi:5}},
+{s:'back',id:13108,n:'Tigerstrike Mantle',q:3,b:'BoE',lv:29,src:'ah',sold:2.5,avg:83364,p:85000,st:{arm:25,agi:8,sta:7}},
+{s:'back',id:19533,n:"Caretaker's Cape",q:3,b:'BoP',lv:28,src:'pvp',conf:false,st:{arm:25,sta:6,spi:4,heal:13,sp:4},from:'Silverwing Sentinels reputation · not confirmed'},
+{s:'back',id:5193,n:'Cape of the Brotherhood',q:3,b:'BoP',lv:19,src:'dungeon',st:{arm:21,agi:5,sta:3},from:'The Deadmines'},
+{s:'chest',id:250520,n:"Protector's Silvered Chain Shirt",q:3,b:'BoP',lv:22,src:'craft',p:21512,st:{arm:208,sta:10,def:7,sp:7},from:'Blacksmithing 110 · plan 27s 50c at the Merchant\u2019s Favor vendor',mats:{b:20,g:6,s:5,l:6,t:8},plan:2750},
+{s:'chest',id:4071,n:'Glimmering Mail Breastplate',q:2,b:'BoE',lv:26,src:'ah',sold:3.5,avg:4385,p:3074,st:{arm:201,str:3,sta:11}},
+{s:'chest',id:2870,n:'Shining Silver Breastplate',q:3,b:'BoE',lv:24,src:'ah',sold:12.3,avg:16241,p:15000,st:{arm:214,str:14,sta:6}},
+{s:'wrist',id:6387,n:'Glimmering Mail Bracers',q:2,b:'BoE',lv:24,src:'ah',sold:3.0,avg:1931,p:1598,st:{arm:85,agi:2,sta:5}},
+{s:'wrist',id:273293,n:'Bandsaw Wristbands',q:3,b:'BoP',lv:16,src:'dungeon',st:{arm:82,sta:5},eq:'Deals 5 to 7 Physical damage every time you block.',from:'Sneed, The Deadmines'},
+{s:'wrist',id:3228,n:'Jimmied Handcuffs',q:3,b:'BoP',lv:23,src:'dungeon',st:{arm:92,str:3,sta:8},from:'Bruegal Ironknuckle, The Stockade (rare spawn, not every run)'},
+{s:'wrist',id:3835,n:'Green Iron Bracers',q:2,b:'BoE',lv:28,src:'ah',sold:150.8,avg:1740,p:2800,st:{arm:91,str:4,sta:5}},
+{s:'wrist',id:13012,n:'Yorgen Bracers',q:3,b:'BoE',lv:22,src:'ah',sold:4.9,avg:55169,p:40042,st:{arm:91,str:6,agi:3,sta:3}},
+{s:'hands',id:6906,n:'Algae Fists',q:3,b:'BoP',lv:23,src:'dungeon',st:{arm:132,str:8,sta:5},from:'Blackfathom Deeps'},
+{s:'hands',id:4075,n:'Mail Combat Gauntlets',q:2,b:'BoE',lv:29,src:'ah',sold:2.3,avg:2283,p:2190,st:{arm:131,str:8,agi:4}},
+{s:'hands',id:273810,n:'Ogre Grips',q:3,b:'BoP',lv:25,src:'dungeon',st:{arm:136,str:4,sta:10},from:'Hamhock, The Stockade (20% drop)'},
+{s:'hands',id:3485,n:'Green Iron Gauntlets',q:2,b:'BoE',lv:25,src:'ah',sold:9.8,avg:2698,p:1798,st:{arm:124,str:5,sta:6}},
+{s:'hands',id:4072,n:'Glimmering Mail Gauntlets',q:2,b:'BoE',lv:25,src:'ah',sold:3.3,avg:1852,p:1985,st:{arm:124,str:7,agi:3}},
+{s:'waist',id:4717,n:'Mail Combat Belt',q:2,b:'BoE',lv:29,src:'ah',sold:2.4,avg:3112,p:2398,st:{arm:118,str:7,sta:6}},
+{s:'waist',id:9405,n:'Girdle of Golem Strength',q:3,b:'BoE',lv:28,src:'ah',sold:1.2,avg:30097,p:39963,st:{arm:128,str:12,def:3}},
+{s:'waist',id:4712,n:'Glimmering Mail Girdle',q:2,b:'BoE',lv:24,src:'ah',sold:5.2,avg:2039,p:1600,st:{arm:110,str:7,sta:2}},
+{s:'legs',id:250525,n:"Protector's Silvered Chain Leggings",q:3,b:'BoP',lv:25,src:'craft',p:23977,st:{arm:191,sta:11,def:8,sp:8},from:'Blacksmithing 125 · plan 31s 25c at the Merchant\u2019s Favor vendor',mats:{b:20,g:8,s:6,l:6,t:8},plan:3125},
+{s:'legs',id:6087,n:'Chausses of Westfall',q:3,b:'BoP',src:'quest',st:{arm:173,str:11,sta:5},from:'The Defias Brotherhood (Deadmines)'},
+{s:'legs',id:3842,n:'Green Iron Leggings',q:2,b:'BoE',lv:26,src:'ah',sold:4.7,avg:2930,p:2910,st:{arm:176,str:8,sta:8}},
+{s:'legs',id:6386,n:'Glimmering Mail Legguards',q:2,b:'BoE',lv:25,src:'ah',sold:3.4,avg:2998,p:2700,st:{arm:173,str:8,agi:7}},
+{s:'feet',id:4073,n:'Glimmering Mail Greaves',q:2,b:'BoE',lv:26,src:'ah',sold:4.5,avg:13428,p:2850,st:{arm:138,str:6,sta:6}},
+{s:'feet',id:3484,n:'Green Iron Boots',q:2,b:'BoE',lv:24,src:'ah',sold:10.4,avg:6907,p:5779,st:{arm:134,str:3,sta:7}},
+{s:'feet',id:12982,n:'Silver-linked Footguards',q:3,b:'BoE',lv:16,src:'ah',sold:5.0,avg:55093,p:59994,st:{arm:129,str:3,sta:7}},
+{s:'ring',id:2039,n:'Plains Ring',q:3,b:'BoE',lv:24,src:'ah',sold:0.8,avg:100171,p:112100,st:{sta:8,int:3}},
+{s:'ring',id:2933,n:'Seal of Wrynn',q:3,b:'BoP',src:'quest',st:{str:3,agi:3,sta:4,int:4,spi:3},from:'The Attack!, then An Audience with the King (Stormwind)'},
+{s:'ring',id:19525,n:"Lorekeeper's Ring",q:3,b:'BoP',lv:28,src:'pvp',conf:false,st:{sta:4,sp:7},eq:'Restores 2 mana per 5 sec.',from:'Silverwing Sentinels reputation · not confirmed'},
+{s:'ring',id:12052,n:'Ring of the Moon',q:2,b:'BoE',lv:16,src:'ah',sold:6.2,avg:10729,p:10010,st:{str:1,sta:3}},
+{s:'ring',id:273806,n:'Dark Horde Band',q:3,b:'BoP',lv:21,src:'dungeon',st:{sta:6,sp:6},from:'The Stockade (drop source not listed in the database yet)'},
+{s:'ring',id:12985,n:'Ring of Defense',q:2,b:'BoE',lv:17,src:'ah',sold:3.3,avg:10283,p:9798,st:{def:4}},
+{s:'trinket',id:274445,n:'Greater Insignia of the Alliance',q:3,b:'BoP',src:'pvp',st:{},use:'Removes all movement impairing effects and all effects which cause loss of control of your character. (5 Min Cooldown)',from:'PvP rank 2 · Master Sergeant'},
+{s:'trinket',id:273840,n:'Cursed Murloc Eye',q:3,b:'BoP',lv:24,src:'dungeon',st:{},eq:'Spells and attacks deal 2 Shadow damage. Deals 4 times as much damage to Murlocs.',from:'Gelihast, Blackfathom Deeps · filler until the Insignia'},
+{s:'mh',id:7752,n:'Dreamslayer',q:3,b:'BoE',lv:28,src:'ah',sold:1.2,avg:91699,p:130000,st:{str:7,spi:3},dmg:'31 - 59 Damage',spd:'2.10',dps:21.4},
+{s:'mh',id:13024,n:"Beazel's Basher",q:3,b:'BoE',lv:24,src:'ah',sold:2.7,avg:32169,p:27499,st:{str:6,spi:2},dmg:'32 - 60 Damage',spd:'2.50',dps:18.4},
+{s:'mh',id:272996,n:'Trogg Scepter',q:3,b:'BoP',lv:13,src:'dungeon',st:{spi:4,heal:33,sp:11},dmg:'13 - 26 Damage',spd:'2.40',dps:8.1,from:'Oggleflint, Ragefire Chasm'},
+{s:'shield',id:6725,n:'Marbled Buckler',q:3,b:'BoP',src:'quest',st:{arm:776,str:5,agi:5,sta:5,spi:5},from:'The Crone of the Kraul (Razorfen Kraul) · needs level 29: do it right after you ding, it gives 3,350 XP'},
+{s:'shield',id:13079,n:'Shield of Thorsen',q:3,b:'BoE',lv:25,src:'ah',sold:5.0,avg:22555,p:20000,st:{arm:711,str:7}},
+{s:'shield',id:7002,n:'Arctic Buckler',q:3,b:'BoP',src:'quest',st:{arm:642,sta:8,spi:3},from:'Blackfathom Villainy (Blackfathom Deeps)'},
+{s:'shield',id:12997,n:'Redbeard Crest',q:3,b:'BoE',lv:19,src:'owned',st:{arm:547,str:6,sta:3},from:'Sells for ~3g 40s. Sell it unequipped and buy Shield of Thorsen'}];
+const QUEST={'The Defias Brotherhood':166,'An Audience with the King':396,'The Attack!':434,'The Crone of the Kraul':1101,'Blackfathom Villainy':1200};
+const WH=(t,id,n)=>`<a class="wl" href="https://www.wowhead.com/forever/${t}=${id}" data-wowhead="${t}=${id}&domain=forever" target="_blank" rel="noopener">${n}</a>`;
+const LINKS=()=>{const L=Object.entries(QUEST).map(([n,id])=>[n,WH('quest',id,n)]);const seen=new Set();for(const i of I)if(!seen.has(i.n)){seen.add(i.n);L.push([i.n,WH('item',i.id,i.n)])}return L.sort((a,b)=>b[0].length-a[0].length)};
+let _L;const linkify=t=>{_L=_L||LINKS();const esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const re=new RegExp(_L.map(([n])=>esc(n)).join('|'),'g');const m=Object.fromEntries(_L);return t.replace(re,x=>m[x])};
+const MAT={b:['Bronze Bar',308],g:['Coarse Grinding Stone',399],s:['Silver Bar',1292],l:['Pristine Leather',218],t:['Tigerseye',305]};
+const W={fc:{sta:1,arm:.012,def:.35,agi:.3,str:.15,int:.1,sp:.05,heal:0,spi:0,dps:.25},guard:{sta:1,arm:.008,def:.2,agi:.12,str:.05,int:.45,sp:.6,heal:.25,spi:.1,dps:.05}};
+const BUILD={
+fc:{d:'Flag Carrier: survive with the flag. Stamina and armor first, Templar\u2019s Bulwark (8-second shield equal to your max health) and 12% less damage under Righteous Fury.',w:'fc',tal:{p:{'Redoubt':5,'Precision':1,"Guardian's Favor":2,'Sacred Duty':2,"Templar's Bulwark":1,'Toughness':5,'Shield Specialization':1,'Improved Righteous Fury':3}}},
+guard:{d:'Guardian: stay glued to your friend. Blessing of Protection and Freedom more often, Hammer of Justice every 45 seconds, more mana and spell power to heal.',w:'guard',tal:{p:{'Divine Intellect':5,'Precision':1,"Guardian's Favor":2,'Sacred Duty':2,"Templar's Bulwark":1,'Improved Hammer of Justice':3,'Toughness':1,'Improved Righteous Fury':3,'Swift Judgement':1,'Anticipation':1}}},
+fast:{d:'Swift & Cheap: Pursuit of Justice makes you 15% faster with the flag; you lose Templar\u2019s Bulwark and the damage reduction. Skip speed enchants on boots, they don\u2019t stack.',w:'fc',tal:{r:{'Deflection':5,'Improved Judgement':2,'Conviction':3,'Pursuit of Justice':2},p:{'Redoubt':5,'Sacred Duty':2,"Guardian's Favor":1}},bud:8}};
+const PROT=[['Divine Intellect',5,'+2% Intellect per rank.',1,1],['Redoubt',5,'Melee hits can raise your block chance for 10 sec.',1,3],['Precision',3,'+1% hit per rank.',2,1],["Guardian's Favor",2,'Blessing of Protection 1 min sooner, Freedom +3 sec, per rank.',2,2],['Sacred Duty',2,'Divine Shield, Divine Protection and Templar\u2019s Bulwark 30 sec sooner per rank.',2,4],["Templar's Bulwark",1,'Absorbs 100% of your max health for 8 sec.',3,1],['Improved Hammer of Justice',3,'Hammer of Justice 5 sec sooner per rank.',3,2],['Shield Specialization',2,'Shield absorbs more; blocks can restore 4% mana. Needs Redoubt 5/5.',3,3],['Toughness',5,'+2% armor from items per rank.',3,4],['Swift Judgement',1,'Judge without consuming your Seal. Needs Templar\u2019s Bulwark.',4,1],['Improved Righteous Fury',3,'\u22124% damage taken per rank with Righteous Fury.',4,2],['Anticipation',5,'+4 Defense per rank.',4,3],['Stoicism',2,'Shorter stuns and charms.',5,1],['Holy Shield',1,'+30% block for 10 sec.',5,2],['Reckoning',5,'Extra attacks after blocks.',5,3]];
+const PARR=[['Redoubt','Shield Specialization'],["Templar's Bulwark",'Swift Judgement']];
+const RET=[['Deflection',5,'+1% parry per rank.',1,2],['Benediction',5,'Cheaper instant spells.',1,3],['Improved Judgement',2,'Judgement 1 sec sooner per rank.',2,1],['Conviction',3,'+2% crit per rank.',2,2],['Sanctified Judgement',3,'Judgement refunds Seal mana.',2,3],['Vindication',3,'Hits lower enemy attack power.',3,1],['Unyielding Faith',2,'Shorter fear and disorient.',3,2],['Seal of Command',1,'Seal with extra Holy damage.',3,3],['Pursuit of Justice',2,'+8% movement speed per rank.',3,4],['Eye for an Eye',2,'Crits on you reflect damage.',4,1],['Sacred Arbiter',1,'Holy Strike +20%.',4,2],['Two-Handed Weapon Specialization',3,'+2% damage with a two-hander per rank.',4,3]];
+const STAGES=[['Level 26–27',[['Blacksmithing to 125: Silver Rod, Runed Copper Belt, Patterned Bronze Bracers, Heavy Grinding Stone, Bracers again.'],['Buy the Protector shirt and leggings plans (27s 50c and 31s 25c) at the Merchant\u2019s Favor vendor.'],['Sell the Redbeard Crest unequipped (~3g 40s), buy the Shield of Thorsen (2g).']]],
+['Level 26–28',[['Deadmines: Chausses of Westfall (The Defias Brotherhood), Bandsaw Wristbands, Cape of the Brotherhood.'],['The Stockade: Ogre Grips (Hamhock), Jimmied Handcuffs (Bruegal Ironknuckle, rare spawn) and Dark Horde Band.'],['Blackfathom Deeps: Algae Fists, Cursed Murloc Eye (Gelihast), and the Arctic Buckler from Blackfathom Villainy.'],['Gnomeregan at 28: Thermaplugg Medal of Honor from Crowd Pummeler 9-60. Keep it in your bags until 29.'],['Stormwind: The Attack!, then An Audience with the King for the Seal of Wrynn.'],['Run RFK, Gnomeregan, SM, BFD or Stockade for the Protector helm plan, or buy it for ~30 Merchant\u2019s Favor from Stondry Darkhammer.']]],
+['Level 28–29',[['Turn in any battleground marks for reputation now: turn-ins give XP.'],['Craft the Protector pieces and buy the auction house items from the gear list.']]],
+['At 29',[['Right after you ding: Razorfen Kraul for The Crone of the Kraul (Marbled Buckler). The quest needs level 29 and gives 3,350 XP, so go in with an empty XP bar and kill only what you must.'],['Then stop questing and killing mobs. Mine one node and watch your XP bar.'],['Win battlegrounds to PvP rank 2, then buy the Greater Insignia of the Alliance.'],['Enchant the pieces you will keep.']]]];
+const ENCH=[['Shield','Excellent Stamina','More health'],['Boots','Greater Stamina, or Minor Speed (not with Pursuit of Justice)','Health or speed with the flag'],['Bracers','Superior Stamina','More health'],['Chest','Greater Stats','A bit of everything'],['Cloak','Greater Resistance','Helps against casters'],['Weapon','Fiery Weapon','Damage while you run'],['Head, legs','Lesser Arcane Amalgamation','Needs a higher-level player to apply']];
+const SN={sta:'Stamina',str:'Strength',agi:'Agility',int:'Intellect',spi:'Spirit'};
+const $=id=>document.getElementById(id);
+let done={};const S={b:'fc',bud:20,show:{ah:1,craft:1,dungeon:1,quest:1,pvp:1,owned:1},pick:{}};
+try{const v=JSON.parse(localStorage.getItem('pala29v3')||'{}');if(v.S)Object.assign(S,v.S);done=v.done||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('pala29v3',JSON.stringify({S,done}))}catch(e){}};
+const cost=i=>i&&(i.src==='ah'||i.src==='craft')?i.p:0;
+const score=i=>{if(!i)return 0;const w=W[BUILD[S.b].w];let t=(i.dps||0)*w.dps;for(const k in i.st)t+=(w[k]||0)*i.st[k];return t};
+const opts=s=>I.filter(i=>i.s===s&&S.show[i.src]).sort((a,b)=>score(b)-score(a));
+const byId=id=>I.find(i=>i.id===id);
+// picks: S.pick[b] = {slot:[ids]}
+const P=()=>S.pick[S.b]||(S.pick[S.b]=autoPick((BUILD[S.b].bud||S.bud)*1e4));
+function bestPicks(){const p={};for(const[s]of SLOTS){const o=I.filter(i=>i.s===s).sort((a,b)=>score(b)-score(a));p[s]=o.slice(0,s==='ring'?2:1).map(i=>i.id)}return p}
+function autoPick(limit){const free={};let spent=0;const opts2=s=>opts(s).filter(i=>i.conf!==false&&!i.gone);for(const[s]of SLOTS){const o=opts2(s);const z=o.filter(i=>cost(i)===0);free[s]=z.slice(0,s==='ring'?2:1).map(i=>i.id)}
+  for(let n=0;n<60;n++){let best=null;for(const[s]of SLOTS){const cur=free[s].map(byId);const nslot=s==='ring'?2:1;
+    for(const i of opts2(s)){if(free[s].includes(i.id))continue;
+      let worst=cur.length<nslot?null:cur.reduce((a,b)=>score(a)<score(b)?a:b);
+      const dS=score(i)-score(worst),dC=cost(i)-cost(worst);if(dS<=.01||spent+dC>limit)continue;
+      const r=dC<=0?1e9+dS:dS/dC;if(!best||r>best.r)best={s,i,worst,r,dC}}}
+    if(!best)break;const a=free[best.s];if(best.worst)a.splice(a.indexOf(best.worst.id),1);a.push(best.i.id);spent+=best.dC}
+  return free}
+function lines(i){let h='';const st=i.st;if(i.dmg)h+=`<span class="ln">${i.dps} dps · speed ${i.spd}</span>`;
+  const main=['sta','str','agi','int','spi'].filter(k=>st[k]).map(k=>`+${st[k]} ${SN[k]}`).join(' · ');if(main)h+=`<span class="ln">${main}</span>`;
+  if(st.arm)h+=`<span class="ln g">${st.arm} armor</span>`;if(st.def)h+=`<span class="ln eq">+${st.def} Defense</span>`;
+  if(st.sp)h+=`<span class="ln eq">+${st.sp} spell power${st.heal?' · +'+st.heal+' healing':''}</span>`;if(i.eq)h+=`<span class="ln eq">${i.eq}</span>`;if(i.use)h+=`<span class="ln eq">Use: breaks stuns, roots and slows (5 min)</span>`;return h}
+function tipItem(i){const st=i.st;let h=`<div style="font:16px Marcellus,serif;color:${i.q===2?'var(--q2)':'var(--q3)'}">${i.n}</div><div>${i.b==='BoP'?'Binds when picked up':'Binds when equipped'}</div><div style="display:flex;justify-content:space-between;gap:16px"><span>${SLN[i.s]}</span><span>${TYPE[i.s]}</span></div>`;
+  if(i.dmg)h+=`<div style="display:flex;justify-content:space-between;gap:16px"><span>${i.dmg}</span><span>Speed ${i.spd}</span></div><div>(${i.dps} damage per second)</div>`;
+  if(st.arm)h+=`<div>${st.arm} Armor</div>`;for(const k of['str','agi','sta','int','spi'])if(st[k])h+=`<div>+${st[k]} ${SN[k]}</div>`;
+  if(st.def)h+=`<div style="color:var(--q2)">Equip: Increased Defense +${st.def}.</div>`;
+  if(st.heal)h+=`<div style="color:var(--q2)">Equip: Increases healing done by up to ${st.heal} and damage done by up to ${st.sp} for all magical spells and effects.</div>`;else if(st.sp)h+=`<div style="color:var(--q2)">Equip: Increases damage and healing done by magical spells and effects by up to ${st.sp}.</div>`;
+  if(i.eq)h+=`<div style="color:var(--q2)">Equip: ${i.eq}</div>`;if(i.use)h+=`<div style="color:var(--q2)">Use: ${i.use}</div>`;if(i.lv)h+=`<div>Requires Level ${i.lv}</div>`;return h}
+const tip=$('tip');
+function bindTip(el,f){el.onmouseenter=e=>{tip.innerHTML=f();tip.hidden=false;mv(e)};el.onmousemove=mv;el.onmouseleave=()=>tip.hidden=true}
+function mv(e){const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+18,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-18;if(y+h>innerHeight-8)y=innerHeight-h-8;tip.style.left=x+'px';tip.style.top=Math.max(8,y)+'px'}
+function card(i,rank,sel){const sc=SRC[i.src];
+  const price=i.src==='ah'?(i.gone?' · none listed now':` · ${money(i.p)}${i.sold!=null?' · '+i.sold+' sold/day':''}`):i.src==='craft'?` · mats ~${money(i.p-(i.plan||0))}`:'';
+  return`<div class="opt" data-id="${i.id}" role="button" tabindex="0" aria-pressed="${sel}"><span class="rk">${rank}</span><span style="display:block"><a class="nm q${i.q}" href="https://www.wowhead.com/forever/item=${i.id}" data-wowhead="item=${i.id}&domain=forever" target="_blank" rel="noopener">${i.n}</a>${lines(i)}<span class="src"><span class="dot" style="background:${sc[1]}"></span>${sc[0]}${price}${i.lv?' · lvl '+i.lv:''}</span>${i.from?`<span class="where">${linkify(i.from)}</span>`:''}${i.note?`<span class="ln rr">${i.note}</span>`:''}</span></div>`}
+function render(){const B=BUILD[S.b];$('bd').textContent=B.d;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-pressed',t.dataset.b===S.b));
+  $('chips').innerHTML=Object.entries(SRC).map(([k,[n,c]])=>`<button class="chip" data-k="${k}" aria-pressed="${!!S.show[k]}"><span class="dot" style="background:${c}"></span>${n}</button>`).join('');
+  document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{S.show[c.dataset.k]=S.show[c.dataset.k]?0:1;render()});
+  $('bud').value=S.bud;$('budv').innerHTML=money(S.bud*1e4);
+  const p=P();let h='';
+  for(const[s,lab,extra]of SLOTS){const o=opts(s);const show=s==='ring'?o:o.slice(0,3);const sel=p[s]||[];
+    h+=`<div class="srow"><div class="sl">${lab}${extra?`<small>${extra}</small>`:''}</div><div class="opts${s==='ring'?' wide':''}" data-s="${s}">`+
+      (show.length?show.map((i,ix)=>card(i,ix===0?'Best':'#'+(ix+1),sel.includes(i.id))).join(''):'<div class="empty">No option with the sources you selected.</div>')+`</div></div>`}
+  $('slots').innerHTML=h;
+  document.querySelectorAll('.opt a,#steps a').forEach(a=>a.onclick=e=>e.stopPropagation());
+  document.querySelectorAll('.opt').forEach(b=>{const i=byId(+b.dataset.id);
+    b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click()}};
+    b.onclick=()=>{const s=i.s,a=p[s]||(p[s]=[]);const k=a.indexOf(i.id);
+      if(s==='ring'){if(k>=0)a.splice(k,1);else{a.push(i.id);if(a.length>2)a.shift()}}else p[s]=k>=0?[]:[i.id];render()}});
+  // summary
+  const chosen=Object.values(p).flat().map(byId).filter(Boolean);const T={sta:0,arm:0,def:0,sp:0};let spent=0;
+  for(const i of chosen){for(const k in T)T[k]+=i.st[k]||0;spent+=cost(i)}
+  const filled=SLOTS.reduce((a,[s])=>a+((p[s]||[]).length?1:0),0);
+  $('sum').innerHTML=`<div class="hp"><b>+${T.sta*15}</b>health from gear</div><div><b>${T.sta}</b>stamina</div><div><b>${T.arm}</b>armor</div><div><b>+${T.def}</b>defense</div><div><b>${T.sp}</b>spell power</div><div><b>${filled}/${SLOTS.length}</b>slots picked</div><div class="cost"><b>${money(spent)}</b>gold for this set</div>`;
+  // talents
+  const tree=(name,data,pts,cls)=>{const pos={};data.forEach(d=>pos[d[0]]=d);const spentT=Object.values(pts).reduce((a,b)=>a+b,0);let g='';
+    if(!cls)for(const[a,b]of PARR){const A=pos[a],Bb=pos[b];g+=`<div class="ar" style="grid-column:${A[4]};grid-row:${A[3]+1}/${Bb[3]}"></div>`}
+    const before=r=>data.filter(d=>d[3]<r).reduce((x,d)=>x+(pts[d[0]]||0),0);
+    for(const[n,max,e,r,c]of data){const v=pts[n]||0,cl=v>=max?'on':v?'part':before(r)>=(r-1)*5?'av':'';const ab=n.replace(/'s\b/g,'').split(/[\s']+/).filter(w=>w&&w!=='of'&&w!=='the').map(w=>w[0]).join('').slice(0,2);
+      g+=`<div class="tl ${cl}" style="grid-column:${c};grid-row:${r}" data-t="${n}" tabindex="0" aria-label="${n} ${v} of ${max}">${ab}<b>${v}/${max}</b></div>`}
+    const list=data.filter(d=>pts[d[0]]).map(d=>`<div><span>${d[0]}</span><b>${pts[d[0]]}/${d[1]}</b></div>`).join('');
+    return`<div class="tree ${cls}"><h3>${name}<span>${spentT} points</span></h3><div class="tg">${g}</div><div class="tlist">${list}</div></div>`};
+  $('trees').innerHTML=(B.tal.r?tree('Retribution',RET,B.tal.r,'ret'):'')+tree('Protection',PROT,B.tal.p,'');
+  document.querySelectorAll('.tl').forEach(el=>{const d=[...PROT,...RET].find(x=>x[0]===el.dataset.t),pts={...(B.tal.p||{}),...(B.tal.r||{})};bindTip(el,()=>`<div style="font:16px Marcellus,serif">${d[0]}</div><div>Rank ${pts[d[0]]||0}/${d[1]}</div><div style="color:var(--gold)">${d[2]}</div>`)});
+  // route
+  let k=0;$('steps').innerHTML=STAGES.map(([t,items])=>`<div class="frame stage"><h3>${t}</h3>${items.map(([x])=>{const i=k++;return`<label class="q${done[i]?' done':''}" for="st-${i}"><input type="checkbox" id="st-${i}" data-i="${i}"${done[i]?' checked':''}><span>${linkify(x)}</span></label>`}).join('')}</div>`).join('');
+  document.querySelectorAll('#steps input').forEach(c=>c.onchange=()=>{done[c.dataset.i]=c.checked;save();render()});
+  // shop
+  const buy=[],mats={},plans=[];for(const i of chosen){if(i.src==='ah')buy.push(`${i.n}: ${gs(i.p)}${i.avg?' (7-day avg '+gs(i.avg)+')':''}`);if(i.src==='craft'){for(const m in i.mats)mats[m]=(mats[m]||0)+i.mats[m];plans.push(i.n.replace("Protector's Silvered Chain ",'Plans: Protector\u2019s ')+(i.plan?' '+gs(i.plan):' (drop or Favor)'))}}
+  let t='<span class="h">Auction house</span>\n'+(buy.length?buy.map(x=>'• '+x).join('\n'):'• Nothing')+'\n';
+  if(plans.length){let mc=0;t+='\n<span class="h">To craft</span>\n'+plans.map(x=>'• '+x).join('\n')+'\n'+Object.entries(mats).map(([m,v])=>{mc+=v*MAT[m][1];return`• ${v}× ${MAT[m][0]} (~${gs(v*MAT[m][1])})`}).join('\n')+`\n• Materials ≈ ${gs(mc)}\n`}
+  const farm=chosen.filter(i=>i.src==='dungeon'||i.src==='quest').map(i=>`• ${i.n}: ${i.from}`);if(farm.length)t+='\n<span class="h">Get before 29</span>\n'+farm.join('\n')+'\n';
+  const pv=chosen.filter(i=>i.src==='pvp').map(i=>`• ${i.n}: ${i.from}`);if(pv.length)t+='\n<span class="h">PvP</span>\n'+pv.join('\n')+'\n';
+  t+=`\n<span class="h">Total gold ≈ ${gs(spent)}</span>`;$('shoptx').innerHTML=t;
+  try{window.$WowheadPower&&$WowheadPower.refreshLinks()}catch(e){}
+  $('enchb').innerHTML=ENCH.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');save()}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{S.b=t.dataset.b;if(BUILD[S.b].bud&&!S.pick[S.b]){S.pick[S.b]=autoPick(BUILD[S.b].bud*1e4)}render()});
+$('bud').oninput=e=>{S.bud=+e.target.value;$('budv').innerHTML=money(S.bud*1e4)};$('bud').onchange=()=>save();
+$('auto').onclick=()=>{S.pick[S.b]=autoPick(S.bud*1e4);render()};
+$('best').onclick=()=>{S.pick[S.b]=bestPicks();render()};
+$('copy').onclick=()=>{const t=$('shoptx').textContent;navigator.clipboard.writeText(t).then(()=>$('copied').textContent='Copied',()=>{const r=document.createRange();r.selectNodeContents($('shoptx'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copied').textContent='Selected, press Ctrl+C'})};
+render();
+// Live prices: the downloaded file can reach Umbral Market directly (free API, no key).
+const MID={b:2841,g:3478,s:2842,l:249427,t:818};
+fetch('https://umbralmarket.com/api/forever/v1/items?region=eu&set=A&faction=alliance').then(r=>r.json()).then(d=>{
+  const f={};d.fields.forEach((k,i)=>f[k]=i);const P={};
+  for(const r of d.rows){if(r[f.bkey]||r[f.sfx])continue;P[r[f.id]]=r}
+  for(const k in MID){const r=P[MID[k]];if(r)MAT[k][1]=r[f.minp]}
+  for(const i of I){if(i.src==='ah'){const r=P[i.id];if(r){i.p=r[f.minp];i.sold=Math.round((r[f.sold_per_day]||0)*10)/10;i.gone=0;
+      i.note=i.avg&&i.p>2*i.avg?`Listed ~${Math.round(i.p/i.avg)}× its 7-day average. Wait for a cheaper one.`:''}else i.gone=1}
+    if(i.src==='craft'){let t=i.plan||0;for(const m in i.mats)t+=i.mats[m]*MAT[m][1];i.p=t}}
+  const t=new Date(d.scanned*1000).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  const el=document.getElementById('live');if(el)el.innerHTML=`Live prices from your auction house, scan ${t} · <a href="https://umbralmarket.com/forever" style="color:#8fb6ff">Data by Umbral Market</a>`;
+  render()}).catch(()=>{const el=document.getElementById('live');if(el)el.textContent='Live prices unavailable; showing prices from 27 Dec 2026.'});
+}
+</script>
+
+</body></html>
