@@ -120,6 +120,79 @@ html{scroll-padding-top:90px}
 @media(max-width:900px){.opts{grid-template-columns:minmax(0,1fr)}.srow{grid-template-columns:minmax(0,1fr)}.sl{padding:0}}
 @media(max-width:600px){.sumrow{gap:4px 14px}.sumrow b{font-size:17px}.sumrow .cost{margin-left:0}.tg{grid-template-columns:repeat(4,46px);grid-auto-rows:46px;gap:12px 14px}
 table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--gold)}}
+
+/* ---- polish pass ---- */
+:root{--panel:#0b1026;--panel2:#060918;--line:#2c3657;--soft:#c9c2ad}
+body{font-variant-numeric:lining-nums}
+.sumrow b,.pr,.m{font-variant-numeric:tabular-nums}
+.sec{letter-spacing:.01em;margin-bottom:4px}
+.note{line-height:1.5}
+/* gear rows */
+.slots{gap:0}
+.srow{grid-template-columns:150px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid #ffffff12}
+.sl{font:19px/1.2 Marcellus,serif;padding-top:6px}
+.sl .now{font-size:12.5px;color:var(--mute);margin-top:6px;line-height:1.4}
+.sl .now a{color:var(--soft)}
+.opts,.opts.wide{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.opt{display:flex;flex-direction:column;gap:8px;padding:12px 14px 12px 70px;min-height:132px;border-radius:5px;
+ background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);box-shadow:inset 0 1px 0 #ffffff0d,0 2px 0 #000;transition:border-color .12s,box-shadow .12s}
+.opt:hover{border-color:#5a6a99}
+.opt[aria-pressed=true]{border:1px solid var(--gold);box-shadow:inset 0 0 0 1px #ffd10055,0 0 18px #ffd1002a;padding:12px 14px 12px 70px}
+.opt.owned{border-color:#1eff0088;box-shadow:inset 0 0 0 1px #1eff0033}
+.opt .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.opt .nm{font:16.5px/1.25 Marcellus,serif;margin:0}
+.opt .nm .iconmedium{position:absolute;left:12px;top:12px;margin:0!important;transform:scale(1.05);transform-origin:0 0}
+.opt .rk{position:static;flex:none;font:12px "PT Sans",sans-serif;letter-spacing:.02em;padding:1px 7px;border-radius:3px;background:none;border:1px solid #ffffff22;color:var(--mute)}
+.opt:first-child .rk{color:var(--gold);border-color:#ffd10066}
+.opt[aria-pressed=true] .rk{background:none;color:var(--gold)}
+.opt .bd{display:grid;gap:2px}
+.ln{font-size:13.5px}
+.opt .ft{margin-top:auto;display:grid;gap:4px;padding-top:8px;border-top:1px solid #ffffff10}
+.srcrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.src{margin:0;padding:0;background:none;border:0;font-size:13px;color:var(--soft)}
+.pr{font:700 14.5px "PT Sans",sans-serif;color:#fff;white-space:nowrap}
+.pr .none{font-weight:400;color:var(--mute)}
+.meta{font-size:12.5px;color:var(--mute)}
+.where{margin:0;font-size:12.5px;line-height:1.4;color:#e8d79a}
+.own,.pk{justify-self:start;margin:4px 0 0;font:700 11.5px "PT Sans",sans-serif;border-radius:3px;padding:1px 7px}
+.own{color:#0b1a05;background:var(--q2)}
+.pk{color:#1a1205;background:var(--gold)}
+/* inline wowhead icons in running text */
+.wl .iconmedium,.sl .now .iconmedium,pre .iconmedium{width:18px!important;height:18px!important;margin:0 4px 0 0!important;vertical-align:-4px;display:inline-block}
+.wl .iconmedium ins,.sl .now .iconmedium ins,pre .iconmedium ins{width:18px!important;height:18px!important;background-size:18px 18px!important;border-radius:2px}
+.wl .iconmedium del,.sl .now .iconmedium del,pre .iconmedium del{display:none!important}
+/* controls */
+.ctrl{gap:12px 24px;padding:12px 0 6px}
+.chip{min-height:34px;font-size:13.5px}
+/* summary bar */
+.sumrow{gap:6px 28px;padding-block:10px}
+.sumrow b{font-size:22px}
+/* talents: grid left, list right */
+.tree{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 32px;align-items:start;padding:18px 20px;border:1px solid var(--line);border-radius:5px}
+.tree h3{grid-column:1/-1}
+.tlist{margin:0;align-self:start;max-width:460px;width:100%}
+.tree{justify-content:start}
+.tlist div{padding:6px 0}
+.talwrap{grid-template-columns:minmax(0,1fr);gap:20px}
+/* route */
+.route{align-items:start}
+.stage{padding:16px 18px}
+.stage h3{font-size:19px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #ffffff14}
+.q{padding:7px 4px;line-height:1.45}
+/* phone */
+@media(max-width:900px){.srow{grid-template-columns:minmax(0,1fr);gap:10px;padding:16px 0}.sl{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:0}.sl small,.sl .now{margin:0}
+ .opts,.opts.wide{grid-template-columns:minmax(0,1fr)}.opt{min-height:0}}
+@media(max-width:600px){
+ .sumbar{flex-wrap:nowrap;gap:8px}
+ .sumrow{flex-wrap:nowrap;overflow-x:auto;gap:18px;padding-block:8px;scrollbar-width:none}
+ .sumrow::-webkit-scrollbar{display:none}
+ .sumrow div{flex:none;font-size:11.5px}.sumrow b{font-size:17px}
+ .sumrow .cost{margin-left:0}
+ #refresh{font-size:0;width:44px;height:44px;min-height:44px;padding:0;flex:none}
+ #refresh::before{content:"\21bb";font-size:20px}
+ .tree{grid-template-columns:minmax(0,1fr)}
+ .budget{flex-wrap:wrap}
+}
 </style>
 </head><body>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -137,7 +210,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <nav class="scroll" aria-label="Sections"><a href="#gear">Gear list</a><a href="#talents">Talents</a><a href="#route">Route to 29</a><a href="#shop">Shopping list</a><a href="#ench">Enchants</a></nav>
 </div></header>
 
-<div class="sum band" style="padding-block:0"><div class="wrap sumbar"><div class="sumrow" id="sum"></div><button class="btn" id="refresh">↻ Refresh prices &amp; armory</button></div></div>
+<div class="sum band" style="padding-block:0"><div class="wrap sumbar"><div class="sumrow" id="sum"></div><button class="btn" id="refresh" aria-label="Refresh prices and armory">↻ Refresh prices &amp; armory</button></div></div>
 
 <section class="band" id="gear"><div class="wrap">
   <h2 class="sec">Gear list</h2>
@@ -152,8 +225,8 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 </div></section>
 
 <section class="band" id="talents"><div class="wrap">
-  <h2 class="sec">Talents · 20 points at 29</h2>
-  <p class="note">Each row opens after 5 more points in that tree. Green = maxed, gold = partly spent.</p>
+  <h2 class="sec">Talents at 29</h2>
+  <p class="note">20 points. Each row opens after 5 more points in that tree. Green = maxed, gold = partly spent. On the right, the plan's points and yours from your armory.</p>
   <div class="talwrap" id="trees"></div>
 </div></section>
 
@@ -291,9 +364,16 @@ function tipItem(i){const st=i.st;let h=`<div style="font:16px Marcellus,serif;c
 const tip=$('tip');
 function bindTip(el,f){el.onmouseenter=e=>{tip.innerHTML=f();tip.hidden=false;mv(e)};el.onmousemove=mv;el.onmouseleave=()=>tip.hidden=true}
 function mv(e){const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+18,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-18;if(y+h>innerHeight-8)y=innerHeight-h-8;tip.style.left=x+'px';tip.style.top=Math.max(8,y)+'px'}
-function card(i,rank,sel){const sc=SRC[i.src];
-  const price=i.src==='ah'?(i.gone?' · none listed now':` · ${money(i.p)}${i.sold!=null?' · '+i.sold+' sold/day':''}`):i.src==='craft'?` · mats ~${money(i.p-(i.plan||0))}`:'';
-  return`<div class="opt${isOwned(i)?' owned':''}" data-id="${i.id}" role="button" tabindex="0" aria-pressed="${sel}"><span class="rk">${rank}</span><span style="display:block"><a class="nm q${i.q}" href="https://www.wowhead.com/forever/item=${i.id}" data-wowhead="item=${i.id}&domain=forever" target="_blank" rel="noopener">${i.n}</a>${isOwned(i)?'<span class="own">✓ Equipped</span>':''}${lines(i)}<span class="src"><span class="dot" style="background:${sc[1]}"></span>${sc[0]}${price}${i.lv?' · lvl '+i.lv:''}</span>${i.from?`<span class="where">${linkify(i.from)}</span>`:''}${i.note?`<span class="ln rr">${i.note}</span>`:''}</span></div>`}
+function card(i,rank,sel){const sc=SRC[i.src],own=isOwned(i);
+  let price='',meta=[];
+  if(i.src==='ah'){price=i.gone?'<span class="none">None listed</span>':money(i.p);if(i.sold!=null&&!i.gone)meta.push(i.sold+' sold a day')}
+  else if(i.src==='craft'){price=money(i.p-(i.plan||0));meta.push('materials'+(i.plan?' + '+gs(i.plan)+' plan':''))}
+  if(i.lv)meta.push('Requires level '+i.lv);
+  const tag=own?'<span class="own">\u2713 Equipped</span>':sel?'<span class="pk">\u2713 Picked</span>':'';
+  return`<div class="opt${own?' owned':''}" data-id="${i.id}" role="button" tabindex="0" aria-pressed="${sel}">
+<div class="hd"><a class="nm q${i.q}" href="https://www.wowhead.com/forever/item=${i.id}" data-wowhead="item=${i.id}&domain=forever" target="_blank" rel="noopener">${i.n}</a><span class="rk">${rank}</span></div>
+<div class="bd">${lines(i)}${i.note?`<span class="ln rr">${i.note}</span>`:''}</div>
+<div class="ft"><div class="srcrow"><span class="src"><span class="dot" style="background:${sc[1]}"></span>${sc[0]}</span><span class="pr">${price}</span></div>${meta.length?`<div class="meta">${meta.join(' \u00b7 ')}</div>`:''}${i.from?`<div class="where">${linkify(i.from)}</div>`:''}${tag}</div></div>`}
 function render(){const B=BUILD[S.b];$('bd').textContent=B.d;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-pressed',t.dataset.b===S.b));
   $('chips').innerHTML=Object.entries(SRC).map(([k,[n,c]])=>`<button class="chip" data-k="${k}" aria-pressed="${!!S.show[k]}"><span class="dot" style="background:${c}"></span>${n}</button>`).join('');
   document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{S.show[c.dataset.k]=S.show[c.dataset.k]?0:1;render()});
@@ -301,8 +381,8 @@ function render(){const B=BUILD[S.b];$('bd').textContent=B.d;document.querySelec
   const p=P();let h='';
   for(const[s,lab,extra]of SLOTS){const o=opts(s);const show=s==='ring'?o:[...o.slice(0,3),...o.slice(3).filter(isOwned)];const sel=p[s]||[];
     const now=nowIn(s).filter(g=>!I.some(i=>i.id===g.id));
-    h+=`<div class="srow"><div class="sl">${lab}${extra?`<small>${extra}</small>`:''}${now.map(g=>`<span class="now">Wearing: ${WH('item',g.id,g.name)}</span>`).join('')}${ARM&&!nowIn(s).length?'<span class="now">Wearing: nothing</span>':''}</div><div class="opts${s==='ring'?' wide':''}" data-s="${s}">`+
-      (show.length?show.map((i,ix)=>card(i,ix===0?'Best':'#'+(ix+1),sel.includes(i.id))).join(''):'<div class="empty">No option with the sources you selected.</div>')+`</div></div>`}
+    h+=`<div class="srow"><div class="sl">${lab}${extra?`<small>${extra}</small>`:''}${now.map(g=>`<span class="now">Now: ${WH('item',g.id,g.name)}</span>`).join('')}${ARM&&!nowIn(s).length?'<span class="now">Now: empty</span>':''}</div><div class="opts${s==='ring'?' wide':''}" data-s="${s}">`+
+      (show.length?show.map((i,ix)=>card(i,ix===0?'Best pick':'Option '+(ix+1),sel.includes(i.id))).join(''):'<div class="empty">No option with the sources you selected.</div>')+`</div></div>`}
   $('slots').innerHTML=h;
   document.querySelectorAll('.opt a,#steps a').forEach(a=>a.onclick=e=>e.stopPropagation());
   document.querySelectorAll('.opt').forEach(b=>{const i=byId(+b.dataset.id);
