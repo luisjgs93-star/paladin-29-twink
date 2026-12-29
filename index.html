@@ -38,6 +38,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .sumrow b{display:block;font:20px/1.1 Marcellus,serif;color:#fff}
 .sumrow .hp b{color:var(--q2)}
 .sumrow .cost{margin-left:auto}
+.sumbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.sumbar .sumrow{flex:1}
+#refresh{white-space:nowrap}#refresh[disabled]{opacity:.6;cursor:wait}
+.own{display:inline-block;margin-left:6px;font:700 11.5px "PT Sans",sans-serif;color:#0b1a05;background:var(--q2);border-radius:3px;padding:0 6px;vertical-align:2px}
+.opt.owned{border-color:var(--q2)}
+.sl .now{display:block;font:12.5px "PT Sans",sans-serif;color:#ddd;margin-top:4px}.sl .now a{color:#cfd6e6}
+.charline{color:#ddd5bd;font-size:14px;margin:0 0 12px}.charline b{color:#fff}
+.q.auto span::after{content:" ✓ from armory";color:var(--q2);font-size:12px;text-decoration:none}
 .m{white-space:nowrap;font-weight:700;color:#fff}
 .m i{display:inline-block;width:.72em;height:.72em;border-radius:50%;margin:0 3px 0 1px;vertical-align:-.03em}
 .gc{background:radial-gradient(circle at 35% 35%,#fff3a0,#d4a400 60%,#8a6400)}.sc{background:radial-gradient(circle at 35% 35%,#fff,#b8b8c4 60%,#6a6a78)}.cc{background:radial-gradient(circle at 35% 35%,#ffd1a8,#b8692e 60%,#6e3712)}
@@ -130,11 +137,12 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <nav class="scroll" aria-label="Sections"><a href="#gear">Gear list</a><a href="#talents">Talents</a><a href="#route">Route to 29</a><a href="#shop">Shopping list</a><a href="#ench">Enchants</a></nav>
 </div></header>
 
-<div class="sum band" style="padding-block:0"><div class="wrap sumrow" id="sum"></div></div>
+<div class="sum band" style="padding-block:0"><div class="wrap sumbar"><div class="sumrow" id="sum"></div><button class="btn" id="refresh">↻ Refresh prices &amp; armory</button></div></div>
 
 <section class="band" id="gear"><div class="wrap">
   <h2 class="sec">Gear list</h2>
   <p class="note" id="live" style="color:var(--q2)">Loading live prices…</p>
+  <p class="charline" id="arm">Loading your armory…</p>
   <p class="note">Up to three options per slot, ranked for this build. Click an option to pick it; the bar above adds up your picks. Hover an item name for its official Wowhead tooltip; click the name to open its page.</p>
   <div class="ctrl">
     <div class="chips" id="chips" role="group" aria-label="Show sources"></div>
@@ -151,7 +159,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 
 <section class="band" id="route"><div class="wrap">
   <h2 class="sec">Route to 29</h2>
-  <p class="note">Tick things off as you go; progress stays in this browser.</p>
+  <p class="note">Tick things off as you go; progress stays in this browser. Steps whose items you already wear tick themselves from your armory.</p>
   <div class="route" id="steps"></div>
 </div></section>
 
@@ -163,7 +171,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <p class="note" style="margin-top:10px">Names from Forever twink guides; item-level limits aren't published, so ask the enchanter to check your piece.</p></div>
 </div></section>
 
-<footer class="band"><div class="wrap"><p>Sources: <a href="https://forever.warcraftdb.com/">Forever item database</a> (stats), wow-forever.gg and foreverchanges.pro (talents), forevertwinking.com (Protector plans, twink rules), <a href="https://umbralmarket.com/forever">Data by Umbral Market</a> (Alliance PvP auction house prices; sold/day is an EU-wide estimate). Items marked "not confirmed" exist in the database but no source confirms the vendor sells them yet. Since 1 Dec 2026 each Stamina point above 20 gives 15 health. Item icons and tooltips by Wowhead (needs an internet connection). Unofficial fan tool.</p></div></footer>
+<footer class="band"><div class="wrap"><p>Sources: <a href="https://forever.warcraftdb.com/">Forever item database</a> (stats), wow-forever.gg and foreverchanges.pro (talents), forevertwinking.com (Protector plans, twink rules), <a href="https://umbralmarket.com/forever">Data by Umbral Market</a> (Alliance PvP auction house prices; sold/day is an EU-wide estimate). Items marked "not confirmed" exist in the database but no source confirms the vendor sells them yet. Since 1 Dec 2026 each Stamina point above 20 gives 15 health. Item icons and tooltips by Wowhead (needs an internet connection). Your gear, talents and professions come from your public Blizzard armory, checked every hour; the armory itself updates when you log out. Unofficial fan tool.</p></div></footer>
 <div id="tip" hidden></div>
 
 <script>
@@ -248,10 +256,14 @@ const STAGES=[['Level 26–27',[['Blacksmithing to 125: Silver Rod, Runed Copper
 const ENCH=[['Shield','Excellent Stamina','More health'],['Boots','Greater Stamina, or Minor Speed (not with Pursuit of Justice)','Health or speed with the flag'],['Bracers','Superior Stamina','More health'],['Chest','Greater Stats','A bit of everything'],['Cloak','Greater Resistance','Helps against casters'],['Weapon','Fiery Weapon','Damage while you run'],['Head, legs','Lesser Arcane Amalgamation','Needs a higher-level player to apply']];
 const SN={sta:'Stamina',str:'Strength',agi:'Agility',int:'Intellect',spi:'Spirit'};
 const $=id=>document.getElementById(id);
+let ARM=null;const SLOTMAP={head:'head',neck:'neck',shoulder:'shoulder',back:'back',chest:'chest',wrist:'wrist',hand:'hands',waist:'waist',leg:'legs',foot:'feet',leftFinger:'ring',rightFinger:'ring',trinket1:'trinket',trinket2:'trinket',weapon:'mh',offhand:'shield'};
+const ownedIds=()=>new Set(ARM?Object.values(ARM.gear).map(g=>g.id):[]);
+const isOwned=i=>i&&ownedIds().has(i.id);
+const nowIn=s=>ARM?Object.entries(ARM.gear).filter(([k])=>SLOTMAP[k]===s).map(([,g])=>g):[];
 let done={};const S={b:'fc',bud:20,show:{ah:1,craft:1,dungeon:1,quest:1,pvp:1,owned:1},pick:{}};
 try{const v=JSON.parse(localStorage.getItem('pala29v3')||'{}');if(v.S)Object.assign(S,v.S);done=v.done||{}}catch(e){}
 const save=()=>{try{localStorage.setItem('pala29v3',JSON.stringify({S,done}))}catch(e){}};
-const cost=i=>i&&(i.src==='ah'||i.src==='craft')?i.p:0;
+const cost=i=>i&&!isOwned(i)&&(i.src==='ah'||i.src==='craft')?i.p:0;
 const score=i=>{if(!i)return 0;const w=W[BUILD[S.b].w];let t=(i.dps||0)*w.dps;for(const k in i.st)t+=(w[k]||0)*i.st[k];return t};
 const opts=s=>I.filter(i=>i.s===s&&S.show[i.src]).sort((a,b)=>score(b)-score(a));
 const byId=id=>I.find(i=>i.id===id);
@@ -281,14 +293,15 @@ function bindTip(el,f){el.onmouseenter=e=>{tip.innerHTML=f();tip.hidden=false;mv
 function mv(e){const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+18,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-18;if(y+h>innerHeight-8)y=innerHeight-h-8;tip.style.left=x+'px';tip.style.top=Math.max(8,y)+'px'}
 function card(i,rank,sel){const sc=SRC[i.src];
   const price=i.src==='ah'?(i.gone?' · none listed now':` · ${money(i.p)}${i.sold!=null?' · '+i.sold+' sold/day':''}`):i.src==='craft'?` · mats ~${money(i.p-(i.plan||0))}`:'';
-  return`<div class="opt" data-id="${i.id}" role="button" tabindex="0" aria-pressed="${sel}"><span class="rk">${rank}</span><span style="display:block"><a class="nm q${i.q}" href="https://www.wowhead.com/forever/item=${i.id}" data-wowhead="item=${i.id}&domain=forever" target="_blank" rel="noopener">${i.n}</a>${lines(i)}<span class="src"><span class="dot" style="background:${sc[1]}"></span>${sc[0]}${price}${i.lv?' · lvl '+i.lv:''}</span>${i.from?`<span class="where">${linkify(i.from)}</span>`:''}${i.note?`<span class="ln rr">${i.note}</span>`:''}</span></div>`}
+  return`<div class="opt${isOwned(i)?' owned':''}" data-id="${i.id}" role="button" tabindex="0" aria-pressed="${sel}"><span class="rk">${rank}</span><span style="display:block"><a class="nm q${i.q}" href="https://www.wowhead.com/forever/item=${i.id}" data-wowhead="item=${i.id}&domain=forever" target="_blank" rel="noopener">${i.n}</a>${isOwned(i)?'<span class="own">✓ Equipped</span>':''}${lines(i)}<span class="src"><span class="dot" style="background:${sc[1]}"></span>${sc[0]}${price}${i.lv?' · lvl '+i.lv:''}</span>${i.from?`<span class="where">${linkify(i.from)}</span>`:''}${i.note?`<span class="ln rr">${i.note}</span>`:''}</span></div>`}
 function render(){const B=BUILD[S.b];$('bd').textContent=B.d;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-pressed',t.dataset.b===S.b));
   $('chips').innerHTML=Object.entries(SRC).map(([k,[n,c]])=>`<button class="chip" data-k="${k}" aria-pressed="${!!S.show[k]}"><span class="dot" style="background:${c}"></span>${n}</button>`).join('');
   document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{S.show[c.dataset.k]=S.show[c.dataset.k]?0:1;render()});
   $('bud').value=S.bud;$('budv').innerHTML=money(S.bud*1e4);
   const p=P();let h='';
-  for(const[s,lab,extra]of SLOTS){const o=opts(s);const show=s==='ring'?o:o.slice(0,3);const sel=p[s]||[];
-    h+=`<div class="srow"><div class="sl">${lab}${extra?`<small>${extra}</small>`:''}</div><div class="opts${s==='ring'?' wide':''}" data-s="${s}">`+
+  for(const[s,lab,extra]of SLOTS){const o=opts(s);const show=s==='ring'?o:[...o.slice(0,3),...o.slice(3).filter(isOwned)];const sel=p[s]||[];
+    const now=nowIn(s).filter(g=>!I.some(i=>i.id===g.id));
+    h+=`<div class="srow"><div class="sl">${lab}${extra?`<small>${extra}</small>`:''}${now.map(g=>`<span class="now">Wearing: ${WH('item',g.id,g.name)}</span>`).join('')}${ARM&&!nowIn(s).length?'<span class="now">Wearing: nothing</span>':''}</div><div class="opts${s==='ring'?' wide':''}" data-s="${s}">`+
       (show.length?show.map((i,ix)=>card(i,ix===0?'Best':'#'+(ix+1),sel.includes(i.id))).join(''):'<div class="empty">No option with the sources you selected.</div>')+`</div></div>`}
   $('slots').innerHTML=h;
   document.querySelectorAll('.opt a,#steps a').forEach(a=>a.onclick=e=>e.stopPropagation());
@@ -307,12 +320,13 @@ function render(){const B=BUILD[S.b];$('bd').textContent=B.d;document.querySelec
     const before=r=>data.filter(d=>d[3]<r).reduce((x,d)=>x+(pts[d[0]]||0),0);
     for(const[n,max,e,r,c]of data){const v=pts[n]||0,cl=v>=max?'on':v?'part':before(r)>=(r-1)*5?'av':'';const ab=n.replace(/'s\b/g,'').split(/[\s']+/).filter(w=>w&&w!=='of'&&w!=='the').map(w=>w[0]).join('').slice(0,2);
       g+=`<div class="tl ${cl}" style="grid-column:${c};grid-row:${r}" data-t="${n}" tabindex="0" aria-label="${n} ${v} of ${max}">${ab}<b>${v}/${max}</b></div>`}
-    const list=data.filter(d=>pts[d[0]]).map(d=>`<div><span>${d[0]}</span><b>${pts[d[0]]}/${d[1]}</b></div>`).join('');
+    const list=data.filter(d=>pts[d[0]]).map(d=>{const y=ARM?(ARM.talents[d[0]]||0):null;return`<div><span>${d[0]}</span><b>${pts[d[0]]}/${d[1]}${y!==null?`<span style="color:${y===pts[d[0]]?'var(--q2)':'var(--gold)'};font-weight:400"> · you ${y}</span>`:''}</b></div>`}).join('');
     return`<div class="tree ${cls}"><h3>${name}<span>${spentT} points</span></h3><div class="tg">${g}</div><div class="tlist">${list}</div></div>`};
   $('trees').innerHTML=(B.tal.r?tree('Retribution',RET,B.tal.r,'ret'):'')+tree('Protection',PROT,B.tal.p,'');
   document.querySelectorAll('.tl').forEach(el=>{const d=[...PROT,...RET].find(x=>x[0]===el.dataset.t),pts={...(B.tal.p||{}),...(B.tal.r||{})};bindTip(el,()=>`<div style="font:16px Marcellus,serif">${d[0]}</div><div>Rank ${pts[d[0]]||0}/${d[1]}</div><div style="color:var(--gold)">${d[2]}</div>`)});
   // route
-  let k=0;$('steps').innerHTML=STAGES.map(([t,items])=>`<div class="frame stage"><h3>${t}</h3>${items.map(([x])=>{const i=k++;return`<label class="q${done[i]?' done':''}" for="st-${i}"><input type="checkbox" id="st-${i}" data-i="${i}"${done[i]?' checked':''}><span>${linkify(x)}</span></label>`}).join('')}</div>`).join('');
+  const own=ownedIds();const auto=x=>{const named=I.filter(i=>x.includes(i.n));return named.length>0&&named.every(i=>own.has(i.id))};
+  let k=0;$('steps').innerHTML=STAGES.map(([t,items])=>`<div class="frame stage"><h3>${t}</h3>${items.map(([x])=>{const i=k++;const a=auto(x),d=done[i]||a;return`<label class="q${d?' done':''}${a?' auto':''}" for="st-${i}"><input type="checkbox" id="st-${i}" data-i="${i}"${d?' checked':''}${a?' disabled':''}><span>${linkify(x)}</span></label>`}).join('')}</div>`).join('');
   document.querySelectorAll('#steps input').forEach(c=>c.onchange=()=>{done[c.dataset.i]=c.checked;save();render()});
   // shop
   const buy=[],mats={},plans=[];for(const i of chosen){if(i.src==='ah')buy.push(`${i.n}: ${gs(i.p)}${i.avg?' (7-day avg '+gs(i.avg)+')':''}`);if(i.src==='craft'){for(const m in i.mats)mats[m]=(mats[m]||0)+i.mats[m];plans.push(i.n.replace("Protector's Silvered Chain ",'Plans: Protector\u2019s ')+(i.plan?' '+gs(i.plan):' (drop or Favor)'))}}
@@ -329,18 +343,30 @@ $('auto').onclick=()=>{S.pick[S.b]=autoPick(S.bud*1e4);render()};
 $('best').onclick=()=>{S.pick[S.b]=bestPicks();render()};
 $('copy').onclick=()=>{const t=$('shoptx').textContent;navigator.clipboard.writeText(t).then(()=>$('copied').textContent='Copied',()=>{const r=document.createRange();r.selectNodeContents($('shoptx'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copied').textContent='Selected, press Ctrl+C'})};
 render();
-// Live prices: the downloaded file can reach Umbral Market directly (free API, no key).
 const MID={b:2841,g:3478,s:2842,l:249427,t:818};
-fetch('https://umbralmarket.com/api/forever/v1/items?region=eu&set=A&faction=alliance').then(r=>r.json()).then(d=>{
+const fmtT=ms=>new Date(ms).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+async function loadPrices(){
+  const d=await (await fetch('https://umbralmarket.com/api/forever/v1/items?region=eu&set=A&faction=alliance',{cache:'no-store'})).json();
   const f={};d.fields.forEach((k,i)=>f[k]=i);const P={};
   for(const r of d.rows){if(r[f.bkey]||r[f.sfx])continue;P[r[f.id]]=r}
   for(const k in MID){const r=P[MID[k]];if(r)MAT[k][1]=r[f.minp]}
   for(const i of I){if(i.src==='ah'){const r=P[i.id];if(r){i.p=r[f.minp];i.sold=Math.round((r[f.sold_per_day]||0)*10)/10;i.gone=0;
-      i.note=i.avg&&i.p>2*i.avg?`Listed ~${Math.round(i.p/i.avg)}× its 7-day average. Wait for a cheaper one.`:''}else i.gone=1}
+      i.note=i.avg&&i.p>2*i.avg?`Listed ~${Math.round(i.p/i.avg)}\u00d7 its 7-day average. Wait for a cheaper one.`:''}else i.gone=1}
     if(i.src==='craft'){let t=i.plan||0;for(const m in i.mats)t+=i.mats[m]*MAT[m][1];i.p=t}}
-  const t=new Date(d.scanned*1000).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-  const el=document.getElementById('live');if(el)el.innerHTML=`Live prices from your auction house, scan ${t} · <a href="https://umbralmarket.com/forever" style="color:#8fb6ff">Data by Umbral Market</a>`;
-  render()}).catch(()=>{const el=document.getElementById('live');if(el)el.textContent='Live prices unavailable; showing prices from 27 Dec 2026.'});
+  $('live').innerHTML=`Live prices from your auction house, scan ${fmtT(d.scanned*1000)} \u00b7 <a href="https://umbralmarket.com/forever" style="color:#8fb6ff">Data by Umbral Market</a>`}
+async function loadArmory(){
+  ARM=await (await fetch('armory.json?t='+Date.now(),{cache:'no-store'})).json();
+  const bs=ARM.professions.find(p=>p.name==='Blacksmithing'),mi=ARM.professions.find(p=>p.name==='Mining');
+  const n=I.filter(i=>ownedIds().has(i.id)).length;
+  $('arm').innerHTML=`<b>${ARM.name}</b> \u00b7 level <b>${ARM.level}</b>${bs?` \u00b7 Blacksmithing <b>${bs.skill}/${bs.max}</b>`:''}${mi?` \u00b7 Mining <b>${mi.skill}/${mi.max}</b>`:''} \u00b7 <b>${n}</b> items from this list equipped \u00b7 armory as of your last logout, ${fmtT(ARM.updated)} (checked ${fmtT(ARM.fetched*1000)}) \u00b7 <a href="https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/ret-shockadin" target="_blank" rel="noopener" style="color:#8fb6ff">Armory</a>`}
+async function refreshAll(){
+  const btn=$('refresh');btn.disabled=true;btn.textContent='Refreshing\u2026';
+  const [p,a]=await Promise.allSettled([loadPrices(),loadArmory()]);
+  if(p.status==='rejected')$('live').textContent='Live prices unavailable right now; showing the last prices.';
+  if(a.status==='rejected')$('arm').textContent='Armory unavailable right now.';
+  render();btn.disabled=false;btn.textContent='\u21bb Refresh prices & armory'}
+$('refresh').onclick=refreshAll;
+refreshAll();
 }
 </script>
 

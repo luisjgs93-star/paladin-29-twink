@@ -1,0 +1,107 @@
+{
+ "fetched": 1798575635,
+ "updated": 1798377059000,
+ "name": "Ret Shockadin",
+ "level": 27,
+ "gear": {
+  "back": {
+   "id": 9786,
+   "name": "Raider's Cloak of the Bear",
+   "quality": "UNCOMMON"
+  },
+  "chest": {
+   "id": 271098,
+   "name": "Golemguard Chest",
+   "quality": "RARE"
+  },
+  "foot": {
+   "id": 277234,
+   "name": "Alacritous Treads",
+   "quality": "UNCOMMON"
+  },
+  "hand": {
+   "id": 270034,
+   "name": "Shadow Gauntlets",
+   "quality": "UNCOMMON"
+  },
+  "leftFinger": {
+   "id": 11981,
+   "name": "Lead Band of the Whale",
+   "quality": "UNCOMMON"
+  },
+  "leg": {
+   "id": 6087,
+   "name": "Chausses of Westfall",
+   "quality": "RARE"
+  },
+  "offhand": {
+   "id": 3655,
+   "name": "Burnished Shield",
+   "quality": "UNCOMMON"
+  },
+  "rightFinger": {
+   "id": 1319,
+   "name": "Ring of Iron Will",
+   "quality": "UNCOMMON"
+  },
+  "shirt": {
+   "id": 2575,
+   "name": "Red Linen Shirt",
+   "quality": "COMMON"
+  },
+  "shoulder": {
+   "id": 4835,
+   "name": "Elite Shoulders",
+   "quality": "UNCOMMON"
+  },
+  "waist": {
+   "id": 270230,
+   "name": "Kindlegem Girdle",
+   "quality": "RARE"
+  },
+  "weapon": {
+   "id": 2074,
+   "name": "Solid Shortblade",
+   "quality": "UNCOMMON"
+  },
+  "wrist": {
+   "id": 273293,
+   "name": "Bandsaw Wristbands",
+   "quality": "RARE"
+  }
+ },
+ "professions": [
+  {
+   "name": "Mining",
+   "skill": 101,
+   "max": 150
+  },
+  {
+   "name": "Blacksmithing",
+   "skill": 52,
+   "max": 75
+  },
+  {
+   "name": "Cooking",
+   "skill": 84,
+   "max": 150
+  },
+  {
+   "name": "First Aid",
+   "skill": 75,
+   "max": 150
+  }
+ ],
+ "talents": {
+  "Redoubt": 5,
+  "Precision": 3,
+  "Sacred Duty": 2,
+  "Templar's Bulwark": 1,
+  "Shield Specialization": 2,
+  "Toughness": 2,
+  "Swift Judgement": 1,
+  "Improved Righteous Fury": 2
+ },
+ "honorableKills": 34,
+ "pvpRank": 0
+}
