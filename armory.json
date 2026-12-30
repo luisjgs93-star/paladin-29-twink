@@ -1,8 +1,8 @@
 {
- "fetched": 1798583830,
- "updated": 1798583582000,
+ "fetched": 1798595571,
+ "updated": 1798588671000,
  "name": "Ret Shockadin",
- "level": 28,
+ "level": 29,
  "gear": {
   "back": {
    "id": 9786,
@@ -51,6 +51,18 @@
    "dps": null,
    "lv": 25
   },
+  "head": {
+   "id": 3836,
+   "name": "Green Iron Helm",
+   "quality": "UNCOMMON",
+   "st": {
+    "arm": 171,
+    "str": 5,
+    "sta": 11
+   },
+   "dps": null,
+   "lv": 29
+  },
   "leftFinger": {
    "id": 1076,
    "name": "Defias Renegade Ring",
@@ -87,12 +99,15 @@
    "lv": 25
   },
   "rightFinger": {
-   "id": 1319,
-   "name": "Ring of Iron Will",
-   "quality": "UNCOMMON",
+   "id": 2933,
+   "name": "Seal of Wrynn",
+   "quality": "RARE",
    "st": {
+    "int": 4,
+    "agi": 3,
+    "str": 3,
     "sta": 4,
-    "spi": 2
+    "spi": 3
    },
    "dps": null,
    "lv": null
@@ -129,15 +144,15 @@
    "lv": 13
   },
   "weapon": {
-   "id": 2074,
-   "name": "Solid Shortblade",
-   "quality": "UNCOMMON",
+   "id": 13024,
+   "name": "Beazel's Basher",
+   "quality": "RARE",
    "st": {
-    "str": 1,
-    "sta": 1
+    "str": 6,
+    "spi": 2
    },
-   "dps": 9.4,
-   "lv": null
+   "dps": 18.4,
+   "lv": 24
   },
   "wrist": {
    "id": 273293,
@@ -154,7 +169,7 @@
  "professions": [
   {
    "name": "Mining",
-   "skill": 101,
+   "skill": 103,
    "max": 150
   },
   {
@@ -179,7 +194,7 @@
   "Sacred Duty": 2,
   "Templar's Bulwark": 1,
   "Shield Specialization": 2,
-  "Toughness": 2,
+  "Toughness": 3,
   "Swift Judgement": 1,
   "Improved Righteous Fury": 3
  },
